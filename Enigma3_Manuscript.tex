@@ -1,0 +1,762 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black,pdftitle={Nonsquare rational types and positive signed-line completions},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.35em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\title{Rational quadratic cube identities of nonsquare type\\and uniqueness of positive signed-line completions}
+\author{\texttt{admin@cosmosgeek.org}\and\texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+\renewcommand{\ttdefault}{\rmdefault}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a twelve-integer-coefficient certificate for an honest identity
+\(A^3+B^3=C^3+D^3\) in rational binary quadratic forms with
+\(A+B=\tfrac34(C+D)\). Thus a rational Type parameter need not be a rational
+square. This disproves the necessary-condition suspicion in the introduction
+of Reznick's arXiv:2002.00888v1, without contradicting its stated classification
+theorems. We explain the identity by a rational conic criterion and an explicit
+parametrization. Separately, we prove that a fixed triple of distinct positive
+real roots admits at most one nontrivial positive completion by three signed
+collinear representations of a common cube difference. For rational inputs,
+a monic sextic reduces the entire completion problem to a finite integer
+interval whose endpoint is proved, rather than imposed as a search cutoff.
+Complete proofs and a standard-library exact checker are given. An audit
+section distinguishes these results from bounded elliptic searches,
+restricted height barriers, and a classical Lucas-theorem application
+recovered from the associated research record. No nine-root semimagic array
+or universal impossibility proof is supplied.
+\end{abstract}
+
+\section{The target and the claims made here}
+Boyer Enigma 3 asks for nine pairwise distinct positive integers \(r_{ij}\)
+and an integer \(M\) satisfying
+\begin{equation}\label{eq:target}
+ \sum_{j=1}^3 r_{ij}^3=M\quad(i=1,2,3),\qquad
+ \sum_{i=1}^3 r_{ij}^3=M\quad(j=1,2,3).
+\end{equation}
+There is no diagonal condition. A positive rational array would suffice:
+one common positive denominator clears all nine roots. Boyer's directly
+attributed problem statement and its eight-cube example appear in
+\cite{BoyerPuzzle}. A statement about a magic square with diagonal conditions
+does not establish the corresponding statement about \eqref{eq:target}.
+
+This note extracts two complete results from an audit of the original
+Semimagic Cubes research record. The first is a small rational quadratic
+identity addressing an explicit suspicion in the literature. The second is
+an all-parameter obstruction to a particular construction method and an
+exhaustive algorithm for that method. Both stand independently of finding a
+semimagic cube. Neither removes the unresolved ninth-cube condition.
+
+\begin{definition}
+An identity \(A^3+B^3=C^3+D^3\) in binary quadratic forms is
+\emph{honest} when its four forms are pairwise nonproportional.
+It has \emph{Type \(\tau\)} when \(A+B=\tau(C+D)\).
+This is Reznick's convention \cite{Reznick2020};
+inequality of values at one parameter alone does not prove honesty.
+\end{definition}
+
+Reznick's arXiv v1, introduction, p.~5, suspects that
+\(\sqrt{\tau}\in\Q\) is necessary for an honest rational quadratic identity.
+Its Theorem~4.4 proves the separate restrictions \(\tau>0\) and the
+impossibility of Type \(2\). Our example disproves the suspicion, not that
+theorem. The final journal article's bibliographic details were verified,
+but its full text and later author copies were inaccessible in this audit.
+The version qualification is essential. A targeted comparison found no
+earlier statement of the signed-line uniqueness theorem below; this is
+not an exhaustive priority claim.
+
+\section{A conic criterion and a nonsquare rational type}
+For \(\tau\in\Q\setminus\{0,1\}\), let
+\begin{equation}\label{eq:conic}
+ \mathcal C_\tau:\quad
+ \tau R^2-L^2=\frac{1-\tau^3}{3}S^2
+ \quad\text{in }\PP^2.
+\end{equation}
+All three diagonal coefficients are nonzero, so this conic is nonsingular.
+
+\begin{theorem}\label{thm:conic}
+An honest quadratic Type-\(\tau\) identity over \(\Q\) exists if and only if
+\(\mathcal C_\tau(\Q)\ne\varnothing\).
+Given \((s:r:\ell)\in\mathcal C_\tau(\Q)\) with \(s\ne0\), define
+\begin{align}
+ S&=s(\tau Y^2-X^2),\nonumber\\
+ R&=r(\tau Y^2+X^2)+2\ell XY,\label{eq:param}\\
+ L&=\ell(\tau Y^2+X^2)+2\tau rXY.\nonumber
+\end{align}
+Then
+\begin{equation}\label{eq:four}
+ A=\frac{\tau S+R}{2},\quad B=\frac{\tau S-R}{2},\quad
+ C=\frac{S+L}{2},\quad D=\frac{S-L}{2}
+\end{equation}
+are an honest Type-\(\tau\) family. The map \eqref{eq:param} parametrizes the
+whole conic projectively.
+\end{theorem}
+\begin{proof}
+Put \(S=C+D\), \(R=A-B\), \(L=C-D\). If \(A+B=\tau S\), then
+\begin{equation}\label{eq:factor}
+4(A^3+B^3-C^3-D^3)
+=S\bigl((\tau^3-1)S^2+3\tau R^2-3L^2\bigr).
+\end{equation}
+Honesty implies \(S\) is not identically zero, since otherwise \(C=-D\).
+Thus the parenthesized factor vanishes. Evaluation at a rational parameter
+outside finitely many exceptions supplies a rational conic point.
+
+Conversely, a nonsingular conic with one rational point has infinitely many,
+by rational lines through that point. A point with \(s\ne0\) may therefore
+be chosen. Direct multiplication gives
+\[
+ \tau R^2-L^2=(\tau r^2-\ell^2)(\tau Y^2-X^2)^2
+             =\frac{1-\tau^3}{3}S^2.
+\]
+Equation \eqref{eq:factor} proves the identity. The coefficient determinant
+of \(S,R,L\) in the basis \(Y^2,XY,X^2\) is
+\begin{equation}\label{eq:det}
+4\tau s(\ell^2-\tau r^2)
+=\frac{4\tau(\tau^3-1)s^3}{3}\ne0.
+\end{equation}
+The parametrization is an invertible linear change of
+\([X:Y]\mapsto[Y^2:XY:X^2]\). It has no common zero and covers the nonsingular
+conic. The four functionals in \eqref{eq:four} are pairwise nonproportional
+on the three-dimensional space with coordinates \(S,R,L\); since these
+coordinates form a basis of the quadratic forms, the four resulting forms
+are pairwise nonproportional.
+\end{proof}
+
+\begin{remark}
+The conic equation is Reznick's discriminant equation (4.6) in
+\cite{Reznick2020}, after setting \(S=f_3+f_4\), \(L=f_3-f_4\),
+and \(R=f_1-f_2\). Its rational-point interpretation and the explicit
+parametrization explain the rationality issue. Neither the conic equation
+nor the classical parametrization method is claimed as new. A rational conic point does not require a rational square root
+of the Type parameter.
+\end{remark}
+
+\begin{theorem}\label{thm:counter}
+The following polynomials, homogenized to binary quadratics, give an honest
+rational identity of Type \(3/4\):
+\begin{equation}\label{eq:small}
+\begin{aligned}
+ A(t)&=48-24t-8t^2,& B(t)&=6+24t-64t^2,\\
+ C(t)&=27+42t-60t^2,& D(t)&=45-42t-36t^2.
+\end{aligned}
+\end{equation}
+In particular the rational Type parameter need not be a rational square.
+\end{theorem}
+\begin{proof}
+The familiar equality \(16^3+2^3=9^3+15^3=4104\) gives
+\[
+ \tau=(16+2)/(9+15)=3/4,\qquad(s,r,\ell)=(24,14,-6).
+\]
+Apply \eqref{eq:param}--\eqref{eq:four}, multiply all four forms by \(4\),
+and set \(t=X/Y\). This gives \eqref{eq:small}, hence
+\[
+ A^3+B^3=C^3+D^3,\qquad 4(A+B)=3(C+D)
+\]
+as polynomial identities.
+Independently, the minors of the constant and linear coefficient columns,
+in pair order \(AB,AC,AD,BC,BD,CD\), are
+\[
+1296,\quad2664,\quad-936,\quad-396,\quad-1332,\quad-3024.
+\]
+None vanishes. Finally \(3/4\) is not a square in \(\Q\), since its
+3-adic valuation is odd.
+\end{proof}
+
+At \(t=0\), the positive distinct values \(48,6,27,45\) have common two-cube
+sum \(110808\). They stay positive and distinct on \(|t|\le1/100\).
+Each constant term is at least \(6\), whereas its change is at most
+\(42/100+64/10000<6\). The smallest difference of constant terms is \(3\),
+whereas any difference changes by at most \(84/100+56/10000<3\).
+These are exact interval inequalities, not samples.
+
+The historical project lead was the Type \(13/19\) identity
+\begin{equation}\label{eq:historical}
+\begin{aligned}
+ A&=156-19t-19t^2,& B&=13+19t-228t^2,\\
+ C&=117+143t-190t^2,& D&=130-143t-171t^2,
+\end{aligned}
+\quad19(A+B)=13(C+D).
+\end{equation}
+It follows from \(12^3+1^3=9^3+10^3\) by the same construction.
+The smaller certificate \eqref{eq:small} reduces the checking data.
+No global coefficient minimality is claimed.
+
+The numerical third-chord identity from \eqref{eq:small} at \(t=0\) reduces to
+\begin{equation}\label{eq:3367}
+ 16^3-9^3=15^3-2^3=34^3-33^3=3367,
+\end{equation}
+already recorded by Boyer \cite[p.~17]{Boyer2008}.
+Neither that numerical identity nor the taxicab seed is claimed as new.
+The contribution is the honest quadratic nonsquare-Type certificate and
+its version-qualified consequence.
+
+\section{Uniqueness of a positive signed-line completion}
+\begin{definition}
+Fix pairwise distinct positive real roots \(U=(u_1,u_2,u_3)\).
+A \emph{nontrivial positive completion} is a positive triple \(V=(v_1,v_2,v_3)\)
+with \(u_i^3-v_i^3=d\ne0\) for each \(i\).
+It is a \emph{signed-line completion} if, for each \(i\), one may choose
+\((u_i,v_i)\) or \((-v_i,-u_i)\), so that the three chosen points are collinear.
+\end{definition}
+The involution \((p,q)\mapsto(-q,-p)\) preserves \(p^3-q^3\).
+The sign \(d>0\) is not assumed. Distinctness within \(V\) follows automatically;
+distinctness between the two triples is a separate array requirement.
+
+\begin{theorem}\label{thm:unique}
+A fixed triple of distinct positive real numbers has at most one nontrivial
+positive signed-line completion across all sign choices.
+If \(a,b\) are the ordinary upper roots and \(h\) is the upper root of the
+flipped pair, then \(h\) is the smallest upper root. Its corresponding
+lower root is the unique possible solution of
+\begin{equation}\label{eq:scalar}
+ h^3=\frac{(ab-w^2)^3}{a^3+b^3+3abw-w^3},
+ \qquad0<w<\sqrt{ab}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the positive branch \(q=(p^3-d)^{1/3}\),
+\[
+ q'=\frac{p^2}{q^2}>0,\qquad q''=-\frac{2pd}{q^5}\ne0.
+\]
+Three ordinary positive representatives cannot be collinear.
+The global involution excludes three flipped representatives and converts
+a choice with two flipped representatives into one with only one.
+Relabel to obtain \((a,x),(b,y),(-w,-h)\).
+The line is \(q=cp+k\) with \(c>0\), since the first two points lie on the
+increasing positive branch.
+
+The polynomial \(f(p)=p^3-(cp+k)^3-d\) has the three distinct roots
+\(a,b,-w\). If \(c=1\), its degree is at most two, so it must vanish
+identically. That forces \(k=d=0\), excluded. Thus \(c\ne1\).
+Put \(A=a+b\), \(B=ab\), \(K=a^2-ab+b^2\).
+Vieta gives
+\[
+ (1-c^3)(A-w)=3c^2k,\qquad
+ (1-c^3)(B-Aw)=-3ck^2.
+\]
+If \(A=w\), the first equation forces \(k=0\) and the second forces
+\(B=A^2\), impossible for \(a,b>0\). Taking the quotient and substituting
+back gives
+\begin{equation}\label{eq:ck}
+ k=\frac{c(Aw-B)}{A-w},\qquad
+ c^3=\frac{(A-w)^2}{K+Aw+w^2}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:lowers}
+ x=\frac{c(a^2+bw)}{A-w},\quad
+ y=\frac{c(b^2+aw)}{A-w},\quad
+ h=\frac{c(B-w^2)}{A-w}.
+\end{equation}
+Positivity of \(x,y\) forces \(A-w>0\), and positivity of \(h\) forces
+\(B-w^2>0\). The factorization
+\[
+ (A-w)(K+Aw+w^2)=a^3+b^3+3Bw-w^3
+\]
+now gives \eqref{eq:scalar}. Its denominator is positive on the permitted
+interval. The logarithmic derivative of the right side is
+\[
+ -\frac{6w}{B-w^2}
+ -\frac{3(B-w^2)}{a^3+b^3+3Bw-w^3}<0.
+\]
+There is at most one \(w\) for this singleton choice, and then
+\eqref{eq:ck}--\eqref{eq:lowers} determine the completion.
+Strict decrease from \(w=0\) also gives
+\[
+ h<\frac{ab}{(a^3+b^3)^{1/3}}<\min(a,b).
+\]
+Only the smallest upper root can be the singleton. This establishes
+uniqueness across every sign and singleton choice.
+\end{proof}
+
+\begin{theorem}\label{thm:algorithm}
+For a fixed triple of distinct positive integers, every positive rational
+signed-line completion is integral. Relabel the smallest upper root as \(h\)
+and the others as \(a,b\). Its singleton lower root must be an integer zero,
+with \(w\ne h\), of
+\begin{align}
+ F(w)={}&w^6-3ab\,w^4-h^3w^3+3a^2b^2w^2+3abh^3w\nonumber\\
+       &+(a^3+b^3)h^3-a^3b^3,\label{eq:monic}
+\end{align}
+in the complete interval
+\begin{equation}\label{eq:finite}
+1\le w\le\left\lfloor\sqrt{ab-1}\right\rfloor.
+\end{equation}
+Conversely such a zero gives the unique completion by
+\begin{equation}\label{eq:reconstruct}
+ x=\frac{h(a^2+bw)}{ab-w^2},\qquad
+ y=\frac{h(b^2+aw)}{ab-w^2}.
+\end{equation}
+Exact integer binary search finds or excludes the zero.
+\end{theorem}
+\begin{proof}
+Clearing \eqref{eq:scalar} gives
+\[
+ F(w)=h^3(a^3+b^3+3abw-w^3)-(ab-w^2)^3.
+\]
+Its expansion \eqref{eq:monic} is monic integral, so a rational zero is
+integral. Positivity supplies \eqref{eq:finite} exactly.
+Furthermore
+\[
+ F'(w)=3(ab-w^2)\bigl[h^3+2w(ab-w^2)\bigr]>0
+ \quad(0<w<\sqrt{ab}).
+\]
+A monotone integer bracket is therefore exhaustive; there is no omitted
+denominator range or interval between adjacent integers.
+
+For the converse, direct expansion gives
+\begin{align*}
+ &(a^3+w^3-h^3)(ab-w^2)^3-h^3(a^2+bw)^3\\
+ &\hspace{3em}=-(a^3+w^3)F(w).
+\end{align*}
+The analogous identity with \(a,b\) interchanged also holds. Thus
+\(x^3=a^3-h^3+w^3\) and \(y^3=b^3-h^3+w^3\).
+Rational cube roots of integers are integers. All numerators and
+denominators in \eqref{eq:reconstruct} are positive.
+With
+\[
+ c=\frac{h(a+b-w)}{ab-w^2},\qquad
+ k=\frac{c((a+b)w-ab)}{a+b-w},
+\]
+one has \(x=ca+k,y=cb+k,-h=-cw+k\).
+The common difference is \(h^3-w^3\), so rejecting \(w=h\) removes the
+zero-difference degeneration.
+\end{proof}
+
+For rational upper roots, clear one common positive denominator, apply the
+integer theorem, and scale back. This covers all rational completions of
+the fixed upper triple in the ansatz.
+For example \((a,b,h)=(34,16,15)\) yields \(w=2\) and
+\[
+ (x,y,w)=(33,9,2),\quad d=3367,\quad c=4/3,\quad k=-37/3.
+\]
+Reversing the triples is a negative-difference control.
+For \((6,3,2)\), the only scalar zero is the rejected \(w=h=2\).
+These are implementation fixtures, not an unrestricted array search.
+
+\section{What the obstruction says about semimagic cubes}
+Write the cube entries of a semimagic array as
+\[
+ \begin{pmatrix} A&B&C\\D&E&F\\G&H&I\end{pmatrix}.
+\]
+Subtracting row and column equations shows that the permutation
+\begin{equation}\label{eq:additive}
+ \begin{pmatrix} C&D&H\\E&I&A\\G&B&F\end{pmatrix}
+ =
+ \begin{pmatrix}
+ C&C-d&C-e\\ E&E-d&E-e\\ G&G-d&G-e
+ \end{pmatrix}
+\end{equation}
+has translated columns, with \(d=C-D,e=C-H\).
+Conversely the inverse permutation of the right-hand form is semimagic,
+with common sum \(C+E+G-d-e\).
+This equivalence alone does not make its entries cubes.
+
+If all nine roots are positive and distinct, take the largest cube column
+as the first column of the additive grid. The other two columns give
+positive completions with distinct nonzero cube differences.
+\begin{corollary}
+The other two columns of a qualifying additive cube grid cannot both be
+signed-line completions of the same first root column.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:unique} would make the two lower triples identical.
+\end{proof}
+Noncollinear completions are outside this corollary. Three equal
+cube-difference pairs such as \eqref{eq:3367} supply only six roots.
+
+There is an exact incidence formulation as well. Two partitions of the
+same nine distinct positive roots into triples of common cube sum, with
+no shared triple, give a semimagic array. Two distinct same-sum triples
+cannot share two roots, since cancellation forces the third roots to agree.
+Thus each intersection of a row triple and a column triple has at most one
+element; the three intersections partition a three-element set, so each
+has one element. The converse is immediate from an array's rows and columns.
+
+For an eight-root core with first two rows \((a,b,c),(v,d,e)\) and first two
+columns \((a,v,w),(b,d,z)\), the remaining entry is forced:
+\[
+ z'^3=M-c^3-e^3=M-w^3-z^3.
+\]
+It must be the cube of a new positive rational root. None of the present
+results removes this final condition.
+
+\section{Elliptic and Lucas reductions: exact scope}
+\subsection{Group calculations and rational-point completeness}
+For \(u^3-v^3=d\ne0\), the rational map
+\[
+ X=\frac{12d}{u-v},\qquad Y=\frac{36d(u+v)}{u-v}
+\]
+gives \(Y^2=X^3-432d^2\). Its affine inverse is
+\(u=(Y+36d)/(6X),v=(Y-36d)/(6X)\).
+For \(u^3+v^3=S\), the forward denominators and numerators use \(u+v,u-v\),
+and the second inverse coordinate becomes \((36S-Y)/(6X)\).
+Poles and omitted affine charts must be handled separately.
+
+These maps do not remove the extra cube conditions synchronizing two shifts.
+For fixed nonzero distinct offsets \(d,e\),
+\[
+ U^3-V^3=dT^3,\qquad U^3-W^3=eT^3
+\]
+is a smooth complete intersection of cubics in \(\PP^3\), of genus \(10\).
+The gradients are independent: when \(T=0\), the other coordinates are
+nonzero; when \(T\ne0\), a rank failure forces \(d=0,e=0\), or \(d=e\).
+Adjunction gives \(2g-2=9(3+3-4)=18\).
+Searching an elliptic projection does not determine all points of this curve.
+
+Reznick--Rouse \cite[Theorem~1.2(7)]{ReznickRouse} already classify the
+real homogeneous rational solutions of \(f^3+g^3=x^3+y^3\) as integer
+multiples of the basic section. Their introduction also credits the
+relevant degree-nine tripling identities to Lucas.
+These ingredients of the project's generic constructions are prior work.
+A special fibre can gain rank, so a generic section theorem does not
+exhaust all specialized rational points.
+
+A rank proof, a full integral basis, a subgroup kernel, and a finite box
+are different conclusions. Chan's descent \cite{Chan} and the
+proper-extension results of Batta--Szikszai--Tengely \cite{Batta} support
+specific steps in the record, without determining the full cube-class
+intersection needed for \eqref{eq:target}.
+For example, on \(y^2=x^3+260^2\) the \(r=2\) proper-extension kernel is
+\(\langle P,3Q\rangle\), where \(P=(-16,-252),Q=(65,585)\).
+The known rank-two basis and this kernel were independently certified
+during the audit. Searching only multiples of \(P\) omits an independent
+direction, regardless of how many multiples are tested.
+
+\subsection{The actual Lucas obstruction}
+Mahler's identity \cite[eq.~(2)]{Mahler} is
+\[
+ A(t)=9t^4,\quad B(t)=1-9t^3,\quad C(t)=3t-9t^4,\qquad
+ A(t)^3+B(t)^3+C(t)^3=1.
+\]
+All entries are positive when \(0<t<9^{-1/3}\).
+
+\begin{proposition}\label{prop:Lucas}
+There are no positive rational \(u,v\) with \(A(u)=C(v)\).
+\end{proposition}
+\begin{proof}
+The equality is \(3(u^4+v^4)=v\).
+Write \(u/v=m/n\) with coprime positive integers \(m,n\). Then
+\(3(m^4+n^4)v^3=n^4\).
+For \(\ell\ne3\) dividing \(n\), coprimality gives
+\(v_\ell(v^3)=4v_\ell(n)\), so \(3\mid v_\ell(n)\).
+If \(3\nmid n\), then \(m^4+n^4\) is a 3-adic unit and
+\(v_3(v^3)=-1\), impossible.
+Otherwise \(4v_3(n)-1\) is divisible by \(3\).
+Thus \(n=3s^3\), \(\gcd(m,3s)=1\), and
+\[
+ v^3=\frac{27s^{12}}{m^4+81s^{12}}.
+\]
+The numerator is a cube coprime to the denominator.
+It follows that \(m^4+(3s^3)^4=k^3\) for a positive integer \(k\),
+contradicting Lucas's classical theorem on primitive positive solutions
+of \(x^4+y^4=z^3\).
+The small-exponent attribution is explicitly recalled in
+\cite[author PDF, introduction, p.~4]{DarmonMerel}.
+\end{proof}
+
+This excludes all rational parameters of one Mahler collision type.
+It neither reproves Lucas's theorem nor classifies arbitrary three-cube
+representations. No Lucas-sequence rational-point exhaustion was found in
+the accessible project record. The other Lucas uses are the classical
+tripling formulas and primality certificates in the factor routines.
+
+The remaining \(B(u)=C(v)\) equation becomes
+\begin{equation}\label{eq:Picard}
+ 3y^3=x^4-9x+9,\qquad (x,y)=(3v,3u).
+\end{equation}
+The quartic discriminant is \(3^6\cdot13\), and the curve has genus \(3\).
+The rational scaling \((X,Y)=(9x,27y)\) gives
+\[
+ Y^3=X^4-6561X+59049,
+\]
+with quartic discriminant \(13\cdot3^{30}\).
+Dropping the coefficient \(3\) in \eqref{eq:Picard} changes the cubic twist.
+
+The record's Eisenstein factorization is a valid point-level norm
+restriction, not a Jacobian-rank calculation.
+The rank-one hypothesis of Hashimoto--Morrison \cite{HashimotoMorrison}
+has not been established for this curve.
+Their method needs the rank statement, a suitable non-torsion rational
+divisor class, a good prime and adequate precision, and resolution of
+the remaining candidates. A fully saturated basis is not a universal
+prerequisite of that particular rank-one algorithm.
+Likewise the point-level identity is not the full Jacobian descent of
+Poonen--Schaefer \cite{PoonenSchaefer}.
+No Chabauty completeness conclusion follows from the present record.
+
+\section{Audit of completeness claims}
+\subsection{Different results have different quantifiers}
+The following outcomes are separate from the self-contained theorems above.
+Here \emph{recorded} means that the original description and code were
+accessible; it does not mean that a historical large search was rerun.
+Nested and overlapping counts are not added as distinct rational points.
+
+\par\noindent\textbf{Signed-line completion.} Theorems \ref{thm:unique}--\ref{thm:algorithm} cover every positive rational
+completion in their ansatz. The integer endpoint is proved, with no
+denominator cutoff.
+
+\par\noindent\textbf{Central Type \(13/19\) words.} The record's all-parameter descents concern precisely \(K-P+Q,P-K,Q-P\)
+with fixed seed, flip and normalization. Their full local joins were not
+rerun here and are not premises of this note's theorems.
+
+\par\noindent\textbf{Published-point hybrid.} The reported 2,526,924 primary patterns are finite generated inputs.
+The signed-line test is complete for each. The count overlaps the earlier
+41,691-pattern run and is not a global root-height bound.
+
+\par\noindent\textbf{Elliptic coefficient boxes.} The \([-100,100]^3\) and paired-seed
+\(|m|,|n|\le40,|k|\le12\) boxes, and the 15 published-reference regions,
+are restrictions on specified generators. Earlier bit-capped runs are
+even narrower. None exhausts all curves or an infinite group.
+
+\par\noindent\textbf{Batta subgroups.} The 22 cyclic regions \(|n|\le100000\), two rank-four
+\([-12,12]^4\) boxes and 13 extra source groups are finite.
+Rank does not prove integral saturation. A kernel inside a known
+subgroup need not be the full kernel.
+
+\par\noindent\textbf{Fixed \(t=61/54\) fibre.} For the specified exterior point \(S=(130775497,130603896)\), the mod-144
+certificate was replayed and the mod-432 lift independently recomputed.
+The resulting restricted bound is
+\(\log_2R>58989655163/9375000>6292\).
+Other exterior points and fibres are outside this statement.
+
+\par\noindent\textbf{A \((3,4,5)\)-proportional row.} The existing certificate excluding a qualifying array with largest
+integer root \(R\le2^{8192}\) was replayed. Height floors and small group
+data were independently checked. This is not an all-height exclusion.
+
+\par\noindent\textbf{Modulus \(1296\).} The recorded lift leaves nine coefficient classes, does not exclude the
+fibre and does not improve the \(6292\)-bit result. It was not independently
+replayed here.
+
+\par\noindent\textbf{Generic/contact arguments.} Section groups over a specified function field and exclusions for a
+specified contact support do not rule out exceptional fibres, enlarged
+supports or covers. Arithmetic self-tests alone do not prove the longer
+geometric arguments.
+
+\par\noindent\textbf{Mahler collisions.} Proposition \ref{prop:Lucas} and the two seed-isolation certificates have
+unbounded scope within that family. The \(q\le3000\) and
+\(15\le s\le120,\ 3\mid s\) pilots are finite. The reported
+1,295,917-pair denominator pilot was not rerun here.
+
+\par\noindent\textbf{Selected high-multiplicity sums.} The record enumerates three fixed sums with 38,39,42 representations.
+The 24 listed representations of \(22!\) were verified, but their
+completeness was not established. These are not a global search bound.
+
+\par\noindent\textbf{Free Reznick surfaces.} The eight and seven stored finalists were rechecked: seven valid
+seven-root chains give 22 positive noncube residuals and six nonpositive
+ones. No independently recovered complete log certifies the reported
+46,634,190-pair regions per word. Domain sizes and finalist checks do not
+alone certify exhaustive execution.
+
+The working \texttt{Enigma 3.md} retains the expanded scope ledger,
+including superseded regions and exact artifact identifiers.
+A count gains no evidential strength merely by being repeated in handoffs.
+
+\subsection{The two restricted height barriers}
+For the fixed \(t=61/54\) construction, both rank-two projection certificates
+and the mod-144 restriction were replayed. Independently written
+short-Weierstrass arithmetic reproduced the lift at \(p=53,107,269\):
+\[
+ 243\longrightarrow36\longrightarrow6\longrightarrow3.
+\]
+Only the three original control classes remain modulo \(432\).
+On the horizontal isogenous curve
+\(W_h:Y^2=X^3+278068^2\), take the named control
+\(P=(13176,-1537780)\), the image of \((61,54)\) under
+\((x,y)\mapsto(4xy,-4(x^3+y^3))\).
+The sieve forces \(H=iP+[432]T\), \(i\in\{0,1,2\}\);
+a noncontrol completion makes \(T\) nontorsion.
+In the convention \(\widehat h_x=\lim_{j\to\infty}4^{-j}
+\log_2 H(x([2^j]\,\cdot\,))\), the exact height inputs on \(W_h\) are
+\[
+ \widehat h_x(T)\ge37/486,\qquad \widehat h_x(P)\le2311/192.
+\]
+Together with the construction's root-height comparison they give
+\[
+ \log_2R>
+ \frac{(432\cdot2759/10000-2\cdot347/100)^2-2-40/3}{2}
+ =\frac{58989655163}{9375000}>6292.
+\]
+The fixed exterior point and fixed fibre are necessary hypotheses.
+No height floor on the complementary projection is asserted or needed.
+
+For the \((3,4,5)\)-row construction, independently checked canonical-height
+floors for nontorsion points are \(81/64,8/3,7/3\).
+The assumption \(R\le2^{8192}\) yields coefficient bounds
+\(113,74,60,60,65\). Replaying the existing mod-72 lift gives 360,832
+admissible labels, all excluded by necessary finite-field tests.
+The height inputs were independently recomputed. The separate fixed-fibre
+mod-432 lift also had an independent short-Weierstrass implementation.
+The \((3,4,5)\) finite sieve was replayed in its original implementation.
+
+\subsection{A compact exact failed closure}
+A replayable control from the interrupted experiment is
+\begin{align*}
+ (a,b,c)&=(195060,115980,78420),\qquad(v,w)=(8136,126864),\\
+ d&=\frac{139672225959253286524094}{825796006232612565},\\
+ e&=\frac{137586962704679718337906}{825796006232612565}.
+\end{align*}
+The triples \((a,b,c),(v,d,e),(a,v,w)\) have cube sum
+\(M=9464069577096000\), with exactly seven distinct positive roots in their
+union. The four second-crossing values have exact noncube witnesses:
+\[
+\begin{array}{c|r|r}
+ \text{forced value}&p&\text{residue}\\\hline
+ M-b^3-d^3&61&25\\
+ M-b^3-e^3&79&73\\
+ M-c^3-d^3&43&33\\
+ M-c^3-e^3&13&11
+\end{array}
+\]
+Each rational denominator is a unit at the indicated prime, and its
+residue is absent from the complete cube-residue set. The certificate
+excludes all four crossings for this control. It is not a nine-root array.
+
+For the shorter fixed Reznick chart, squarefree degree-18 covers were
+checked independently modulo \(1013,1019\), giving genus \(16\).
+The successive-tripling covers have squarefree degree \(486\), checked by
+a separate Euclidean polynomial calculation modulo \(1009\), giving genus
+\(484\). On the fixed \(t=4\) slice of the two-parameter family, the
+noncubic factors have squarefree degrees \(51,45\), hence genera \(49,43\).
+For squarefree \(F\) of degree \(d\) divisible by three,
+Riemann--Hurwitz gives genus \(d-2\) for \(z^3=F(t)\).
+A simple zero also prevents \(F\) from being a cube in \(\Q(t)\).
+This excludes a rational function section of the specified cover.
+It does not exclude isolated rational points or classify rational curves
+on the two-parameter surfaces.
+
+\section{Reproducibility, access, and limitations}
+\subsection{Smallest checking data}
+The nonsquare certificate needs the twelve coefficients in
+\eqref{eq:small}, the Type \(3/4\), and exact coefficient arithmetic.
+The signed-line algorithm needs no saved enumeration: completeness follows
+from Theorem~\ref{thm:algorithm}. Appendix~\ref{app:code} is standalone.
+The companion \texttt{enigma3\_exact\_check.py} also checks the Type \(13/19\)
+family, positivity intervals by coefficient bounds, negative-difference
+and degenerate controls, and the seven-root nonclosure by fractions and
+scaled integers.
+
+The original integer array checker was inspected and its self-tests passed.
+Relevant self-tests of the four original research programs also passed.
+Separate arithmetic implementations and separate AI review lanes checked
+the two main proofs. A successful checker self-test is not evidence of
+a successful nine-root input.
+
+Historical Boyer/Morgenstern searches were not rerun.
+Puzzle 412 reports Rubin's \(300000\) bound with an explicit computational
+qualification. The later \(10^6\) bound remains source-reported history
+in the frozen record. The \(4\times4\) construction in \cite{Boyer2008}
+has different bounds, which must not be transferred to \eqref{eq:target}.
+
+\subsection{AI-use disclosure}
+The derivations, source comparison, code and manuscript were developed and
+reviewed with OpenAI ChatGPT, including separate AI research and adversarial
+review instances. Exact checks were actually executed with Python integer
+and rational arithmetic; some independent symbolic checks used the already
+installed SymPy package. No third-party research code was downloaded or
+executed. An independent check here means separately expressed arithmetic
+or a separate review lane, not independent human replication.
+The manuscript has not received external peer review or formal
+proof-assistant verification. No claim is made that the named byline
+holders have already carried out separate manual verification.
+
+
+\appendix
+\section{Standalone exact checker for the main results}\label{app:code}
+This Python 3 program uses only the standard library.
+Coefficients are in ascending order. The preceding proof, rather than
+the regression fixtures, establishes the algorithm's completeness.
+The exact program is distributed with this manuscript as \texttt{enigma3\_exact\_check.py}.
+
+\begin{thebibliography}{99}
+\bibitem{BoyerPuzzle}
+Christian Boyer, \emph{Semimagic square of cubes}, problem contributed to
+Carlos Rivera's Prime Puzzles, Puzzle 412 (historical page).
+\url{https://www.primepuzzles.net/puzzles/puzz_412.htm}.
+
+\bibitem{Boyer2008}
+Christian Boyer, \emph{New upper bounds for Taxicab and Cabtaxi numbers},
+Journal of Integer Sequences \textbf{11} (2008), Article 08.1.6.
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL11/Boyer/boyer.pdf}.
+
+\bibitem{Reznick2020}
+Bruce Reznick, \emph{Equal sums of two cubes of quadratic forms},
+arXiv:2002.00888v1, 3 February 2020, introduction p.~5 and Theorems 4.3--4.4.
+\url{https://arxiv.org/pdf/2002.00888v1}.
+Published in International Journal of Number Theory \textbf{17} (2021),
+no.~3, 761--786, doi:\href{https://doi.org/10.1142/S1793042120400308}
+{10.1142/S1793042120400308}. The textual comparison is with arXiv v1.
+
+\bibitem{ReznickRouse}
+Bruce Reznick and Jeremy Rouse, \emph{On the sums of two cubes},
+International Journal of Number Theory \textbf{7} (2011), no.~7,
+1863--1882, doi:\href{https://doi.org/10.1142/S1793042111004903}
+{10.1142/S1793042111004903}.
+\url{https://arxiv.org/html/1012.5801v2}.
+
+\bibitem{Mahler}
+Kurt Mahler, \emph{Note on Hypothesis K of Hardy and Littlewood},
+Journal of the London Mathematical Society, first series \textbf{11}
+(1936), no.~2, 136--138, equation (2), p.~136,
+doi:\href{https://doi.org/10.1112/jlms/s1-11.2.136}{10.1112/jlms/s1-11.2.136}.
+\url{https://carmamaths.org/resources/mahler/docs/040.pdf}.
+
+\bibitem{DarmonMerel}
+Henri Darmon and Lo\"ic Merel, \emph{Winding quotients and some variants of
+Fermat's Last Theorem}, Journal f\"ur die reine und angewandte Mathematik
+\textbf{490} (1997), 81--100,
+doi:\href{https://doi.org/10.1515/crll.1997.490.81}
+{10.1515/crll.1997.490.81}.
+\url{https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf}.
+
+\bibitem{Chan}
+Stephanie Chan, \emph{The 3-isogeny Selmer groups of the elliptic curves
+\(y^2=x^3+n^2\)}, International Mathematics Research Notices
+\textbf{2024}, no.~9, 7571--7593,
+doi:\href{https://doi.org/10.1093/imrn/rnad266}{10.1093/imrn/rnad266}.
+\url{https://arxiv.org/pdf/2211.06062}.
+
+\bibitem{Batta}
+Gerg\H{o} Batta, M\'arton Szikszai and Szabolcs Tengely,
+\emph{Higher power rational Diophantine tuples},
+The Ramanujan Journal \textbf{68} (2025), article 63.
+\url{https://doi.org/10.1007/s11139-025-01209-0}.
+
+\bibitem{HashimotoMorrison}
+Sachi Hashimoto and Travis Morrison, \emph{Chabauty--Coleman computations
+on rank 1 Picard curves}, in \emph{Arithmetic Geometry, Number Theory,
+and Computation}, Simons Symposia, Springer, 2021, pp.~485--506.
+Textual comparison uses arXiv:2002.03291v3, 8 December 2020:
+\url{https://arxiv.org/html/2002.03291v3}.
+
+\bibitem{PoonenSchaefer}
+Bjorn Poonen and Edward F. Schaefer, \emph{Explicit descent for Jacobians
+of cyclic covers of the projective line}, Journal f\"ur die reine und
+angewandte Mathematik \textbf{488} (1997), 141--188.
+\url{https://math.mit.edu/~poonen/papers/descent.pdf}.
+
+\bibitem{LMFDB}
+The LMFDB Collaboration, \emph{Elliptic curves over \(\Q\), conductor
+3888 and 972 tables}, accessed 2 December 2026.
+\url{https://www.lmfdb.org/EllipticCurve/Q/3888/};
+\url{https://www.lmfdb.org/EllipticCurve/Q/972/}.
+\end{thebibliography}
+\end{document}
+
+
