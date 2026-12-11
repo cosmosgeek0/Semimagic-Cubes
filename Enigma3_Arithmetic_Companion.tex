@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,geometry,microtype,xcolor,hyperref}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdftitle={Exact arithmetic restrictions for semimagic cube constructions}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}
+\newcommand{\canheight}{\widehat h_x}
+\title{Exact arithmetic restrictions for semimagic cube constructions\\\large Two height certificates, an unrestricted contact obstruction, and a point-level descent}
+\author{\texttt{admin@cosmosgeek.org}\and\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the mathematical derivations and finite input tables for two restricted height exclusions previously summarized in the companion paper on nonsquare types and signed-line completions. A particular fixed-corner construction requires largest integral root exceeding $2^{6292}$; an array with a row or column proportional to $(3,4,5)$ requires largest root exceeding $2^{8192}$. The proofs use exact 3-isogeny rank bounds, saturation at the necessary primes, explicit height inequalities, and local coset enumeration. On the first fixed genus-ten curve we also prove an all-degree obstruction: a rational affine singleton in the divisor span of two known points, infinity points and complete axis fibres is one of the two known points. This latter assertion uses simultaneous genus-two quotient maps and thirteen nonsingular local certificates, not a height cutoff. Finally, we give the exact Eisenstein norm-cube reformulation of the remaining mixed collision in Mahler's family. These are restricted results; no complete rational-point determination or solution of Boyer's nine-root problem is claimed.
+\end{abstract}
+
+\section{Problem and scope}
+An array of nine distinct positive integers is semimagic in cubes if its three row sums and three column sums of cubes agree. There is no diagonal condition. Rational positive roots can be cleared by one common denominator. Boyer's formulation \cite{Boyer} motivates the constructions here. We use $R$ for the largest integer root of the array under consideration, not the height of an elliptic point.
+
+The earlier manuscript \cite{earlier} proves a nonsquare-Type identity and the uniqueness of a positive signed-line completion. Its height subsection states the two numerical barriers and the relevant control height. The present note supplies the omitted local-to-global reasoning, the rank and enumeration inputs, and the separate all-degree contact theorem from the original record. It does not repeat the earlier polynomial-identity or signed-line proofs. The exact replay \cite{replay} covers the two height computations; the contact theorem needs additional finite checks, supplied with this note. All necessary finite algorithms are specified below, so the statements are not merely interpretations of code output.
+
+\section{Arithmetic common to the two height certificates}
+\subsection{Difference curves, ranks, and local group arithmetic}
+Write $E_d$ for $x^3-y^3=d z^3$, $d>0$, with flex origin $O=[1:1:0]$. The affine difference model is isomorphic to
+\begin{equation}\label{short}
+ V^2=U^3-432d^2,\qquad U=\frac{12d}{x-y},\quad V=\frac{36d(x+y)}{x-y},
+\end{equation}
+where the affine coordinates have $z=1$. The inverse is $((V+36d)/(6U),(V-36d)/(6U))$. These formulas follow by substitution and extend across the missing points on the smooth models. If $4d=q^3n$ with $n$ a positive cubefree integer, the formulas
+\begin{equation}\label{iso}
+ X=4xy/q^2,\quad Y=-4(x^3+y^3)/q^3
+\end{equation}
+map to $W_n:Y^2=X^3+n^2$. The identity follows from $(x^3+y^3)^2-4x^3y^3=d^2$. The map is nonconstant, sends the origin to infinity, and thus is an isogeny. In particular the ranks agree; an integral basis on $W_n$ is not asserted from this map.
+
+We use Chan's explicit 3-isogeny descent \cite[\S\S2.2--2.3]{Chan}. Here are the exact matrices for the five needed $n$. The rank of $W_n(\Q)$ is bounded by $s_1+s_2-1$, where $s_1,s_2$ are the two Selmer dimensions. For reproducibility, form columns from primes $p\ne3$ whose valuation in $2n$ is nonzero modulo three, split primes first, then inert primes, each in increasing order. Put $q_j=p_j^{v_{p_j}(2n)}$. Include the row of characters of $q_j$ modulo $9$ if $v_3(n)$ is $0$ or $2$; on units modulo sign the character sends $1,2,4$ to $0,1,2$ respectively. For each split prime $p_i$, use the exponent of a chosen primitive cube root of unity in $q_j^{(p_i-1)/3}\pmod{p_i}$, except at $j=i$ use twice the character of $2n/q_i$. Row choices of primitive root do not change rank. For a matrix of size $l\times m$ and rank $r$, the dimensions are $s_1=l-r$ and $s_2=m-r+\mathbf1_{2n\not\equiv\pm1\pmod9}$. These formulas include the torsion correction at 3; no parity conjecture is used.
+
+\begin{center}\small
+\begin{tabular}{@{}r l c c c@{}}
+\toprule
+$n$ & Factorization & Matrix size & Rank & $(s_1,s_2)$\\\midrule
+278068 & $2^2\cdot7\cdot9931$ & $3\times2$ &1 &(2,1)\\
+190642627394632646932 & $2^2\cdot67\cdot103\cdot7027\cdot308761\cdot3183139$ & $6\times5$&4&(2,1)\\
+28 & $2^2\cdot7$ &$2\times1$&1&(1,1)\\
+76 & $2^2\cdot19$ &$2\times1$&0&(2,1)\\
+364 & $2^2\cdot7\cdot13$ &$3\times2$&1&(2,1)\\\bottomrule
+\end{tabular}
+\end{center}
+All factors are prime by trial division up to their square roots; multiplication verifies each factorization. Matrices in this order, with entries in $\F_3$, are
+\[
+\begin{pmatrix}1&2\\2&1\\2&1\end{pmatrix},\quad
+\begin{pmatrix}2&2&1&1&0\\2&2&0&0&2\\2&2&0&2&0\\1&0&0&0&2\\1&2&1&2&0\\0&2&1&2&1\end{pmatrix},\quad
+\begin{pmatrix}1\\0\end{pmatrix},\quad
+\begin{pmatrix}0\\0\end{pmatrix},\quad
+\begin{pmatrix}1&2\\0&0\\2&1\end{pmatrix}.
+\]
+These are the actual replay matrices (rows may be negated if the cubic character choice changes).
+
+Here and below, at a prime $p\nmid6d$, all projective points on $E_d(\F_p)$ can be enumerated by normalizing the first nonzero coordinate to $1$. Enumerate $(1,y,z)$ and $(0,1,z)$ by cube-root lookup; $(0,0,1)$ is impossible. For the cubic $\sum a_i Z_i^3=0$, the residual intersection of distinct points $P,Q$ is represented by
+\[
+ sP-rQ,\qquad r=\sum a_i P_i^2 Q_i,\quad s=\sum a_iP_i Q_i^2.
+\]
+For a tangent at $P$, the residual coordinates are $P_i(c_j-c_k)$ for cyclic $i,j,k$, $c_i=a_i P_i^3$; if all vanish the residual is $P$. These formulas result by restricting the cubic to the chord or tangent. The group sum is the residual of $O$ with the first residual. Normalize after each operation. Multiples may be generated by doubling and addition. This supplies an entirely finite procedure for $[L]E_d(\F_p)$ and each coset of it. The actual code accelerates large sets by generating the group and its multiplication image; the definition here is equivalent and does not require guessing the group structure.
+
+\subsection{An explicit height estimate}\label{height}
+Use $H(a/b)=\max(|a|,b)$ for coprime integers $a,b$ with $b>0$, $h=\log_2 H$, and canonical $x$-height $\canheight(T)=\lim_{j\to\infty}4^{-j}h(X([2^j]T))$ for a nontorsion point. At torsion points use zero canonical height. This is twice the usual canonical height with natural logarithms, divided by $\log 2$. In particular its square root satisfies the triangle inequality on the free part of the group \cite{Silverman}.
+
+\begin{lemma}\label{dup}
+For the positive cubefree integers $n\ge2$ used here,
+\[
+ h(X(T))-\tfrac13\log_2(72n^3)\le\canheight(T)
+ \le h(X(T))+\tfrac13\log_2(8n^2+5)
+\]
+for every nontorsion $T\in W_n(\Q)$.
+\end{lemma}
+\begin{proof}
+The duplication pair for $X=a/b$ is
+\[
+ f=a(a^3-8n^2b^3),\qquad g=4b(a^3+n^2b^3).
+\]
+The common gcd divides $36n^2$. Indeed a prime dividing $b$ does not divide $f$. At a prime dividing $a$ and $n$, the valuations of $a^3$ and $n^2b^3$ differ (cubefreeness), so the valuation of $g$ is at most $v_p(4n^2)$. If $p\mid a$ but $p\nmid n$, use $g$ again. If $p\mid n$ but $p\nmid a,b$, use $f$. At remaining primes the cubic factors differ by $9n^2b^3$, and the factor 4 in $g$ is allowed by $36n^2$. The maximum of $|f|,|g|$ is at most $(8n^2+5)H^4$. It is at least $H^4/(2n)$: for $a/b\le-1$ use $f$; for $|a/b|\le1$ use $g$ and $n\ge2$; for $1<a/b\le8n$ use $g/H^4\ge4b/a$; above $8n$ use $f/H^4=1-8n^2(b/a)^3$. Thus the naive height displacement after duplication lies between $-\log_2(72n^3)$ and $\log_2(8n^2+5)$. Telescoping with geometric weights proves the claim.
+\end{proof}
+In numerical certificates we round logs outwards using integer bit lengths. In particular after four duplications we divide both endpoints by $256$; all resulting bounds are rational. The proof does not give a positive lower bound for torsion.
+
+\section{A fixed-corner fibre: the $6292$-bit barrier}\label{fixed}
+Set
+\begin{align*}
+ s&=384445, &(a,b,e,g)&=(23451145,5364767,16010892,20760030),\\
+ (k,v)&=(130775497,130603896),& A&=3949968868279557846625,\\
+ B&=2227605574799274751661473.&&
+\end{align*}
+Direct cubing gives $A=a^3-g^3=e^3-b^3$, $B=v^3-b^3$, $k^3-v^3=g^3-b^3=a^3-e^3$, and $(a,g)=s(61,54)$. The array with root rows
+\begin{equation}\label{array}
+ (u,v,a),\quad(e,g,c),\quad(k,h,b)
+\end{equation}
+is semimagic exactly when $h^3-u^3=A$, $c^3-u^3=B$ (given the displayed fixed data). This follows by subtracting row and column sums, and the converse by substitution. The two positive controls $(u,h,c)=(b,e,v),(g,a,k)$ have repeated entries. Our theorem is about positive common scalings of this array with the six specified roots, including the fixed exterior pair $(k,v)$.
+
+\begin{theorem}\label{fixedthm}
+If a positive common scaling of \eqref{array} is an array of distinct integer roots with the required sums, its largest root satisfies
+\[
+ \log_2 R>\frac{58989655163}{9375000}>6292.
+\]
+\end{theorem}
+\begin{proof}
+We give the rank, coset and height parts separately.
+\paragraph{Rank and saturation at 2 and 3.}
+Use the horizontal difference pair $(h/s,u/s)$ on $E_{69517}$, with ordered points $P=(61,54)$ and $F=(44943/883,35012/883)$. Use the complementary pair $(c,h)$ on $E_{B-A}$, with ordered points $G=(k,a)$ and $J=(v,e)$. Direct substitution verifies all points. The horizontal doubling $[2]P=(e/s,b/s)$ follows by the chord formulas above. In \eqref{iso} the two $(q,n)$ pairs are $(1,278068)$ and $(36,190642627394632646932)$; the rank bound is two on each.
+
+At good primes $5,23$ for the first group and $11,17$ for the second, the group orders are $(6,24)$ and $(12,18)$. The prime-to-$p$ torsion reduction theorem, applied at both primes (the other order is prime to the relevant residue prime), bounds rational torsion by $6$. On \eqref{short} a 2-torsion abscissa requires $432d^2$ to be a cube. The 3-division polynomial is $3U(U^3-1728d^2)$, with $U=0$ impossible over $\Q$ because $V^2=-432d^2<0$. Neither required integer is a cube for either $d$. Thus torsion is trivial. To test independence modulo $\ell$ for $\ell=2,3$, enumerate the nonzero words in $\{0,\ldots,\ell-1\}^2$ and remove each whose reduced sum lies outside $[\ell]E_d(\F_p)$ at a witness prime. The exact witnesses and final counts are:
+\begin{center}
+\begin{tabular}{cccc}\toprule
+Axis &$\ell$& primes & nonzero words surviving\\\midrule
+Horizontal&2&5,23&0\\
+Horizontal&3&11,13&0\\
+Complementary&2&11,17&0\\
+Complementary&3&11,17&0\\\bottomrule\end{tabular}
+\end{center}
+These tests prove the two ordered points are independent and their lattice index is prime to 6. For example, noninjectivity of the map from their free lattice modulo $\ell$ would give one of the tested nonzero words divisible by $\ell$ in the full group. The upper rank bound then gives rank two. It is unnecessary to determine the index at other primes: for $L$ supported on $2,3$ the two points represent every class modulo $L E_d(\Q)$, uniquely.
+
+\paragraph{The finite coset proof.}
+At a good prime $p$ not dividing $s$, for a word $(i,j)$ modulo $L$ use all points in $iP+jF+[L]E_{69517}(\F_p)$ (and analogously on the second axis). For horizontal filtering, retain the word if some member is at infinity, or $(y/z)^3+B/s^3$ is a cube in $\F_p$. Start from all $144^2=20736$ words. Use these primes, group orders, image sizes and retained counts in order:
+\begin{center}\small
+\begin{tabular}{rrrr@{\qquad}rrrr}\toprule
+$p$&$|E|$&$|[144]E|$&left&$p$&$|E|$&$|[144]E|$&left\\\midrule
+31&36&1&13824&5233&5376&7&297\\
+73&81&1&6144&8893&9072&7&273\\
+271&243&3&2944&8929&9072&7&219\\
+757&729&9&2816&9109&9072&7&201\\
+769&768&1&924&15937&16128&7&187\\
+811&756&7&876&16369&16128&7&176\\
+1783&1701&21&848&20593&20736&1&51\\
+2179&2268&7&808&82657&82944&4&40\\
+3889&3888&3&358&144577&145152&7&30\\\bottomrule
+\end{tabular}
+\end{center}
+The table is read down the left block and then the right block. All 30 remaining horizontal words, in lexicographic order, are
+\begin{gather*}
+(0,0),(0,36),(1,0),(1,72),(2,0),(7,49),(9,0),(9,72),\\
+(19,108),(25,112),(27,0),(27,36),(34,49),(34,121),\\
+(45,0),(45,72),(49,16),(67,7),(67,79),(85,43),\\
+(97,112),(98,48),(105,48),(105,120),(121,16),(123,48),\\
+(127,108),(130,25),(130,97),(133,139).
+\end{gather*}
+For each word on either axis define the label set of its full coset to consist of $h\pmod p$, using $sx/z$ on the first axis and $y/z$ on the second. Use a separate pole symbol when $z=0$. Because $p\nmid s$, pole matching is necessary as well: a negative valuation of one shared rational root forces both points to reduce at infinity (the fixed differences are integral at the prime). No equality is imposed on the two independent coset lifts beyond this necessary label match. Pair the 30 words with all $20736$ complementary words, retaining precisely the pairs whose label sets intersect at each prime:
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrrr}\toprule
+$p$&11&17&19&29&47&53&59&89&167&191&239\\\midrule
+left&51840&2880&864&672&192&80&40&32&20&6&3\\\bottomrule\end{tabular}
+\end{center}
+The final paired words are $((0,0),(0,0)),((1,0),(1,0)),((2,0),(0,1))$. Lift each of the four coefficients by adding $0,144,288$. The 243 lifted labels have the following necessary filtering at level 432:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$p$&order of each group&size of $[432]E$&left\\\midrule
+53&54&1&36\\107&108&1&6\\269&270&5&3\\\bottomrule\end{tabular}
+\end{center}
+The same three pairs remain. All these counts are exact finite set enumerations by the group and label definitions above. The companion replay additionally evaluates the lift using \eqref{short}; it enumerates all points by the square-root table of $U^3-432d^2$, uses the usual slope law, converts each finite point back by the inverse in \eqref{short}, and compares the entire surviving sets at each of the three stages. Only infinity lacks the affine inverse at these primes. The two implementations agree. A previous lift to level 1296 left nine classes and is not used here.
+
+\paragraph{From the congruence to a genuine height bound.}
+On the horizontal group a noncontrol completion lies in $iP+[432]T_0$ for $i=0,1,2$. If $T_0=O$, the origin or one of the two repeated-entry controls results. Otherwise $T_0$ is nontorsion. Passing through \eqref{iso}, write $H=iP'+[432]T$ on $W_{278068}$, where $P'=(13176,-1537780)$ and $T$ is nontorsion (an isogeny has finite kernel).
+
+Direct enumeration of $W_{278068}(\F_p)$ at $p=5,17,31,37,73$ shows that every point is killed by 18. Thus $X([18]T)$ has reduced denominator divisible by the square of each of these primes: reduction to the identity of a good integral Weierstrass model has negative even $X$-valuation. Their product of squares exceeds $2^{45}$. With $n=278068$ we have $72n^3<2^{61}$ and $8n^2+5<2^{40}$, so Lemma~\ref{dup} gives
+\[
+ \canheight(T)\ge(45-61/3)/18^2=37/486>(2759/10000)^2.
+\]
+Four rational duplications starting at $X(P')=13176$ give $\lceil\log_2 H(X([16]P'))\rceil=3068$ (equivalently use the exact duplication recurrence), whence
+\[
+ \canheight(P')\le\frac{3068+40/3}{256}=2311/192<(347/100)^2.
+\]
+By the triangle inequality $\sqrt{\canheight(H)}>432\cdot2759/10000-2\cdot347/100>0$. If the array is multiplied by a common positive scale $D$ to give integers, $D$ must be integral since $\gcd(a,b,e,g)=1$. In particular $sD\le R$ and $X(H)=4(hu)/(s^2)$ in unscaled roots has reduced height at most $4R^2$ after writing $h,u$ as their integral scaled values divided by $D$. Lemma~\ref{dup} now gives
+\[
+ \log_2 R>\frac{(432\cdot2759/10000-2\cdot347/100)^2-2-40/3}{2}
+ =\frac{58989655163}{9375000}.
+\]
+This completes Theorem~\ref{fixedthm}. No lower height bound on the complementary group is needed.
+\end{proof}
+
+\section{The row proportional to $(3,4,5)$}\label{row}
+\begin{theorem}\label{rowthm}
+A qualifying integer array with a row or column proportional to $(3,4,5)$ cannot have $R\le2^{8192}$.
+\end{theorem}
+\noindent Transpose and permute to place the row first, with entries $k(3,4,5)$. Since the entries are integers and their normalized gcd is one, $k$ is a positive integer. Divide all roots by $k$ so the common cube sum is $216$. For $r_i=3,4,5$, the other roots of column $i$ satisfy $x^3+y^3=d_i=216-r_i^3$. Use the difference coordinates $(x,-y)$, on $E_{189},E_{152},E_{91}$ respectively. Let $A_i=(6,r_i)$ and $P_i=(r_{i+1},-r_{i+2})$ in difference coordinates, with cyclic subscripts. These are exact points; $P_1=-2A_1$ by the chord law. The proposed bases are $A_1$, $(A_2,P_2)$ and $(A_3,P_3)$.
+
+\paragraph{Full integral bases.}
+The $(q,n)$ pairs in \eqref{iso} are $(3,28),(2,76),(1,364)$. Section 2 gives rank upper bounds $1,2,2$. For each axis enumerate all good primes $5\le p<110$ and their $E_{d_i}(\F_p)$. The gcd of the orders divides three and the noncube test on \eqref{short} excludes 3-torsion; all groups have trivial torsion. Intersect the divisibility-by-2 tests for every nonzero binary basis word as in Section 3. All nonzero words are eliminated. This proves independence and odd lattice index.
+
+For the positive isogenous curves, an abscissa has the form $a/b^2$, $\gcd(a,b)=1$, $b>0$; negative valuations of $X$ are even by $Y^2=X^3+n^2$. The nonzero abscissae of height strictly less than $2^j$ are enumerated by
+\[
+ 1\le b\le\lfloor\sqrt{2^j-1}\rfloor,\quad -2^j<a<2^j,\quad a\ne0,
+ \quad a^3+n^2b^6\text{ a nonnegative square}.
+\]
+For $n=28,76,364$ the thresholds are $j=9,11,13$. The exact $(a,b)$ lists are:
+\begin{align*}
+28:\;&(-7,1),(8,1),(56,1),(105,2),(-80,3),(336,5);\\
+76:\;&(-15,1),(24,1),(57,1),(1824,1),(-152,3),(-32,3),\\
+& (760,3),(57,4),(456,5);\\
+364:\;&(-48,1),(9,1),(120,1),(6552,1),(273,2),(-455,3),\\
+& (1456,3),(2184,5),(-728,9).
+\end{align*}
+The abscissa $0$ gives torsion on $W_n$. For each list entry use the four-doubling height interval from Section~\ref{height}; outside the lists use $h\ge j$. For clarity, with integer upper rounding constants $L=\lceil\log_2(72n^3)\rceil$ and $U=\lceil\log_2(8n^2+5)\rceil$, the interval for a point with $H_{16}=H(X([16]T))$ is
+\[
+ [ (\lfloor\log_2H_{16}\rfloor-L/3)/256,
+    (\lceil\log_2H_{16}\rceil+U/3)/256].
+\]
+Use $(L,U)=(21,13),(25,16),(32,21)$. Taking the minimum of the lower endpoints and $j-L/3$ gives the nontorsion floors $81/64,8/3,7/3$. For the images of $A,P,A+P$ the following actual intervals suffice (first axis needs only $A$):
+\begin{center}\small
+\begin{tabular}{c c c c}\toprule
+axis & $\canheight(A)$ & $\canheight(P)$ & $\canheight(A+P)$\\\midrule
+1&$[81/64,1009/768]$&--&--\\
+2&$[2501/768,2545/768]$&$[1879/384,1901/384]$&$[4589/768,4633/768]$\\
+3&$[1009/192,341/64]$&$[3391/768,1149/256]$&$[605/96,51/8]$\\\bottomrule\end{tabular}
+\end{center}
+The intervals use the isogenous model's height, pulled back by the isogeny, hence define a positive definite quadratic form on the original free lattice. If its minimum is at least $l>0$, its rank-one determinant is at least $l$ and its rank-two determinant is at least $3l^2/4$ (the elementary planar Hermite inequality; reduce a shortest vector and the second basis vector). For the displayed sublattice the determinant is at most the product of the upper diagonal entries. Since its determinant is the square of the index times the full determinant, the index squares are bounded respectively by
+\[
+ 1009/972,\qquad4838045/1572864,\qquad1175427/200704.
+\]
+Each is below nine. The odd index established above is therefore one. In contrast with the fixed-corner proof, here full bases really are needed.
+
+\paragraph{The complete finite coefficient bounds.}
+On the normalized row, if original integer column entries are $U_0,V_0$, then $X=-4U_0V_0/(qk)^2$. Thus $H(X)\le4R^2$ since $qk$ is bounded by $2R$ (indeed $q\le3$, $5k\le R$). Under $R\le2^{8192}$, Lemma~\ref{dup} gives $\canheight\le 16386+U/3$ on each axis. For rank two let the height Gram entries be $a,b,c$ with off-diagonal $c=(\canheight(A+P)-\canheight(A)-\canheight(P))/2$. Bound $|c|$ by the maximum absolute value of the two interval endpoints of this expression. A lower determinant bound is $a_{\rm low}b_{\rm low}-|c|_{\rm up}^2>0$. Inverse diagonal bounds are $b_{\rm up}/\det_{\rm low},a_{\rm up}/\det_{\rm low}$. For rank one use $1/a_{\rm low}$. Cauchy--Schwarz for the height Gram matrix bounds the square of each coefficient by the corresponding inverse diagonal times the height bound. Taking integer square roots after flooring these rational upper bounds gives the five inclusive absolute coefficient limits
+\begin{equation}\label{box}
+ (113,74,60,60,65).
+\end{equation}
+These are derived limits, not an imposed search box.
+
+\paragraph{Exact finite sieve.}
+Use five coefficients in order $A_1,A_2,P_2,A_3,P_3$. At level $L$ reduce words modulo $L$; for each axis take the full group coset of $[L]E_{d_i}(\F_p)$ as before. Replace the label $h$ by $(x/z)^3$ or a pole symbol. Retain a word if some triple of labels has zero poles and sum $216\pmod p$, or at least two poles. This last alternative is conservative: precisely one pole cannot be cancelled by two integral terms in the rational equality $\sum x_i^3=216$. All good-prime and integrality assumptions are checked; the modulus need not be invertible modulo $p$. Here is the full schedule, with the number of surviving five-dimensional residue labels after processing each listed prime set:
+\begin{center}\small
+\begin{tabular}{c p{9.4cm}r}\toprule
+$L$&primes in order&left\\\midrule
+12&5,11,17,23,47,59,71,73,83&1129\\
+24&23,47,71,167,191,263&2972\\
+36&17,53,71,73,89,107,179,251,359,431&6057\\
+72&71,359,431,503,647,719&23064\\\bottomrule\end{tabular}
+\end{center}
+At 12 start with every word. At 24 and 36 take all lifts of level 12; at 72 take words compatible with both 24 and 36. For independent implementation one may simply loop over these finite sets; the supplied replay stores bit masks indexed by the final two coefficients. Lift the final classes to every integer tuple in \eqref{box}. Discard on any axis the origin, $\pm A_i,\pm P_i$. Each is either at infinity, repeats an entry of the specified top row, or has a nonpositive coordinate in sum coordinates. In rank one the excluded coefficients are $0,\pm1,\pm2$; in rank two they are $(0,0),(\pm1,0),(0,\pm1)$. This leaves exactly 360832 integer labels. Now use the same necessary cube-sum test on the exact reduced group words (not cosets) at primes $101,103,107,109$. The successive counts are $3470,134,2,0$. All loops are finite and exhaust the derived box. The positive distinct array would have survived every necessary test, a contradiction. This proves Theorem~\ref{rowthm}. It is not an all-height result.
+
+\section{An all-degree singleton obstruction on the fixed curve}\label{contact}
+Let $C$ be the smooth projective curve
+\begin{equation}\label{curve}
+ y^3-x^3=A w^3,\qquad z^3-x^3=B w^3
+\end{equation}
+with the exact $A,B$ in Section~\ref{fixed}. It is a smooth $(3,3)$ complete intersection in $\PP^3$ since $AB(A-B)\ne0$, of genus ten by adjunction. Its two affine controls, denoted here by $P_0,Q_0$ to distinguish them from elliptic points, are
+\[
+ P_0=(5364767,16010892,130603896,1),\quad
+ Q_0=(20760030,23451145,130775497,1).
+\]
+Its nine infinity points have $x=1,y^3=z^3=1$, of which only $I=(1,1,1,0)$ is rational. Each projection keeping two of the three root coordinates and $w$ has degree three, with the omitted coordinate rotated by a cube root of unity. A complete fibre includes multiplicities, not just selected branches.
+
+\begin{theorem}\label{contactthm}
+Suppose a rational point $R_0$ on $C$ is linearly equivalent over $\overline{\Q}$ to a degree-one divisor made of integer multiples of $P_0,Q_0$, Galois-invariant signed integral combinations of the nine infinity points, and Galois-invariant signed integral sums of complete fibres of any of the three pair projections (including conjugate packets). Then $R_0\in\{I,P_0,Q_0\}$. In particular no new rational affine singleton can be the residual to contacts of these types on a hypersurface of any degree.
+\end{theorem}
+\noindent The hypothesis includes the original record's rational and conjugate full-fibre packets. It does not require an upper bound for a Mordell--Weil rank or a complete basis. It excludes only the specified divisor span, not all divisors on $C$.
+
+\subsection{Three genus-two quotient maps}
+For each ordering $(i,j,k)=(0,1,2),(0,2,1),(1,2,0)$ of the three root coordinates, call them $x,y,z$ and let $A'=y^3-x^3$, $B'=z^3-x^3$ in affine coordinates. These are the corresponding differences among $0,A,B$; all three $A',B',A'-B'$ are nonzero. Put
+\[
+ u=xy/z,\qquad v=2x^3+A'-u^3.
+\]
+Using $u^3=x^3(x^3+A')/(x^3+B')$ gives
+\begin{equation}\label{H}
+ v^2=u^6+(4B'-2A')u^3+(A')^2.
+\end{equation}
+The sextic is squarefree: as a quadratic in $u^3$ its discriminant is $16B'(B'-A')$ and neither root is zero. The genus-two model has two points at infinity, $I_\pm$, with $v/u^3\to\pm1$. Every infinity point of $C$ maps to $I_+$. A rotation of any omitted root in a complete axis fibre acts by $u\mapsto\zeta^{\pm1}u$, fixing $v$. The quotient by this order-three action is the conic in $u^3,v$ from \eqref{H}; it is genus zero and the fibre at the image of $I_+$ is $3I_+$. Consequently the pushforward of each complete axis fibre is linearly equivalent to $3I_+$, including ramified fibres. The pushforwards of the infinity points are $I_+$. For a divisor of degree one as in the theorem, all three genus-two images must therefore satisfy
+\begin{equation}\label{class}
+ [R_H-I_+]=a[P_H-I_+]+b[Q_H-I_+]
+\end{equation}
+with the same integers $a,b$ across all three orderings. This conclusion follows by pushforward of divisor classes, and remains valid after extending the ground field. Thus it suffices to prove the stronger assertion that any rational point satisfying these three equations is one of the controls.
+
+For any $\alpha^3=A'$ over a field extension, write $t=u/\alpha$, $V=v/A'$, $\epsilon=\pm1$, and $d=4B'/A'-2-2\epsilon$. Then
+\begin{equation}\label{quot}
+ X=\frac{dt}{(t+\epsilon)^2},\qquad Y=\frac{dV}{(t+\epsilon)^3},\qquad
+ Y^2=X^3+(3X-\epsilon d)^2.
+\end{equation}
+The equation follows by expanding $V^2=t^6+(4B'/A'-2)t^3+1$. The discriminant of the Weierstrass model is $-432(\epsilon d)^3(\epsilon d+4)$. It is nonzero and is a unit at every $p>3$ not dividing $A'B'(A'-B')$. The image of $I_+$ is $(0,d)$. Subtract that point and call the resulting map $F$ on $C$. Applying it to \eqref{class} gives, for every ordering, sign and embedding,
+\begin{equation}\label{lin}
+ F(R_0)=[a]F(P_0)+[b]F(Q_0).
+\end{equation}
+For reduction or local calculation no division by zero in $u$ is needed. In homogeneous coordinates put $S=xy+\epsilon\alpha zw$ and $N=(2x^3+A'w^3)z^3-(xy)^3$. Before translating the image is
+\[
+ X=d\alpha zwxy/S^2,\qquad Y=dN/S^3.
+\]
+On $S=0$ the numerator $N$ is nonzero: all three $x,y,z$ must be nonzero there, and $N$ is $2y^3z^3$ for $\epsilon=1$, $2x^3z^3$ for $\epsilon=-1$. Thus these formulas extend to elliptic infinity. At a good prime, the local parameter at that infinity is $-X/Y=-\alpha zwxy S/N$. All points, including poles, are retained in the checks.
+
+\subsection{Unbounded coefficient cosets}
+At each good prime $p>3$ use every ordering and every cube root of $A'$ in $\F_p$, first with $\epsilon=1$. This is reduction at every available degree-one place. Enumerate $C(\F_p)$ by all $x$ and all cube roots of $x^3+A$, $x^3+B$; for infinity a single representative suffices since all nine images are the translated origin. For level $L$, in each elliptic curve multiply \eqref{lin} by $\#E(\F_p)/\gcd(L,\#E(\F_p))$, so that both integer coefficients depend only on their residues modulo $L$. The same actual $C(\F_p)$ point must realize the simultaneous image vector. To reproduce, form the set of vectors of all these points after multiplication, form the vector of $a F(P_0)+b F(Q_0)$ after multiplication for every retained pair, and intersect. The group law on $Y^2=X^3+9X^2-6\epsilon d X+d^2$ is the slope law with $X_{P+Q}=m^2-9-X_P-X_Q$. The order is found by counting square roots of the cubic, including the identity. Scan primes $5\le p\le101$ (skip bad primes and unavailable embeddings); the shrinking stages at level 36 are:
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+$p$&start&11&17&19&29&31&41&101\\\hline
+left&1296&120&72&30&12&6&4&3
+\end{tabular}
+\end{center}
+The final pairs are $(0,0),(1,0),(0,1)$. For $(1,0)$ lift both coefficients to modulo 180, giving 25 pairs. The same test at good primes through 59 leaves five at 11 and one at 59, namely $(1,0)$. Thus there are three cases: $(0,0),(0,1)$ modulo 36, or $(1,0)$ modulo 180. Unlike a finite coefficient box these classes include integers of arbitrary size.
+
+\subsection{Exact local uniqueness certificate}\label{local}
+For the first two classes use $p=31,L=36$, and for the third use $p=11,L=180$. Impose \eqref{lin} modulo $p$ for both signs, all three orderings, and every degree-one root $\alpha$ (these roots are units and Hensel lift uniquely modulo $p^2$). The reductions of $[L]F(P_0),[L]F(Q_0)$ are the origin in every chart, checked by the group law. Enumeration of the projective points gives the following complete discs:
+\begin{itemize}
+\item For $(0,0)$ at 31: $(1,i,j,0)$ with $i,j\in\{1,5,25\}$.
+\item For $(0,1)$ at 31: $(12,17,13,1),(12,22,15,1),(12,23,3,1)$.
+\item For $(1,0)$ at 11: $(1,7,5,1)$.
+\end{itemize}
+Every disc has an exact known $p$-adic point with the required image vector. At infinity use the actual cube roots of unity. At 31 for $Q_0$, multiply its coordinates by phases $\xi_i$ with $\xi_i^3=1$ and $\xi_i\xi_j=\xi_k$ for each available ordering. These equations give the three listed discs; they fix both $u$ and $v$ in all available charts, and hence their translated images are exactly those of $Q_0$, not merely congruent. At 11 the reference is $P_0$ itself (the only cube-root phase is $1$). The enumeration checks equality of the sets of reduced references and possible discs. These exact reference points are necessary for the following argument.
+
+Write $(a,b)=(a_0,b_0)+L(m,n)$ in each class. In a disc with reference $S_0$ use the parameter $w$ with $x=1$ at infinity. At a finite point choose as parameter the first root which is zero modulo $p$, if any, otherwise $x$; the other two roots are units and their derivatives with respect to the chosen root $r$ are $r^2/r_j^2$. For a displacement $p$, the new roots modulo $p^2$ are therefore found by adding $p$ times these derivatives. At infinity only $w$ changes modulo $p^2$ (the equations contain $w^3$). These choices are analytic parameters on the smooth discs by Hensel's lemma. Let $S_1$ be the resulting first-order displacement from $S_0$.
+
+For each chart use the formal parameter $T=-X/Y$ at the elliptic identity. Compute the three entries modulo $p$:
+\begin{equation}\label{matrix}
+ \frac{T([L]F(P_0))}{p},\quad
+ \frac{T([L]F(Q_0))}{p},\quad
+ \frac{T(F(S_1)-F(S_0))}{p}.
+\end{equation}
+All are defined modulo $p$ by the preceding reductions. Here are full determinant checking data for three selected rows in each prime. The chart order is the three orderings above, within each $\epsilon=1,-1$, within each sign the increasing roots of $\alpha^3=A'\pmod{p^2}$; omit unavailable charts. Use zero-based row indices $(0,1,6)$ at 31 and $(0,1,3)$ at 11. Their first two columns are respectively
+\[
+ \begin{pmatrix}15&15\\3&17\\7&3\end{pmatrix}\pmod{31},\qquad
+ \begin{pmatrix}6&4\\7&9\\9&7\end{pmatrix}\pmod{11}.
+\]
+The determinants of \eqref{matrix}, in lexicographic disc order listed above, are
+\begin{center}
+\begin{tabular}{ccl}\toprule
+prime&class&determinants\\\midrule
+31&(0,0)&$6,23,2,2,6,23,23,2,6$\\
+31&(0,1)&$10,10,10$\\
+11&(1,0)&$8$\\\bottomrule\end{tabular}
+\end{center}
+The following instructions specify the mod-$p^2$ calculation even at poles. Encode a point in the reduction kernel by its parameter $t\in p\Z/p^2\Z$; their addition is $t+s$. Translation of an integral point $(X,Y)$ by $t$ adds $(2Yt,f'(X)t)$ to its coordinates, with $f(X)=X^3+9X^2-6\epsilon dX+d^2$. For two integral points with distinct abscissae modulo $p$ use the ordinary slope. If their abscissae coincide modulo $p$ and $Y+Y'$ is a unit use
+\[
+ m=\frac{X^2+XX'+X'^2+9(X+X')-6\epsilon d}{Y+Y'}.
+\]
+Otherwise the sum is in the kernel. If $Y$ is a unit its parameter is $(X'-X)/(-2Y)$, and if not, it is $(Y'+Y)/f'(X)$. These formulas follow from the curve equation and the first-order invariant differential $dX/(2Y)$; smoothness ensures the last denominator is a unit. The homogeneous quotient at $S\equiv0\pmod p$ uses the parameter $-\alpha zwxy S/N$ derived above. For a finite residue of $C$ lift the chosen parameter unchanged and lift the two other roots by one Newton step, for example subtract $(r_j^3-r_i^3-(d_j-d_i))/(3r_j^2)$ modulo $p^2$ where $(d_0,d_1,d_2)=(0,A,B)$. Reference phases are lifted by Hensel's lemma. The supplied small script runs exactly these calculations.
+
+We finish with the reason the determinant check proves uniqueness at \emph{all} precisions. Let $\delta$ be the actual local parameter displacement from $S_0$ divided by $p$. It is in $\Z_p$. Subtract the reference equation \eqref{lin}; its right side is $m[L]F(P_0)+n[L]F(Q_0)$. On the formal group the logarithm is additive with first coefficient 1. For good reduction and odd $p$, on $p\Z_p$ it is integral and isometric to first significant digit. In the chosen smooth parameter the map into the translated formal group has an integral power series. Initially $m,n,\delta\in\Z_p$. If all three are divisible by $p^e$, divide the formal-log equation by $p^{e+1}$ and reduce modulo $p$. Its linear terms are precisely the three columns of \eqref{matrix}, with a minus sign on the third. All higher terms vanish in this reduction, since their inputs have valuation at least $e+1$. The nonzero determinant forces all three divided parameters to vanish modulo $p$. Induction for every $e$ gives $m=n=\delta=0$. Thus the only points in these discs satisfying the equations are the exact references. Nontrivial infinity phases and nontrivial affine phases are not rational because a nontrivial cube root of unity is not rational and the entries of the finite references are nonzero. This proves Theorem~\ref{contactthm}.
+
+\section{An exact point-level descent for the Mahler collision}\label{mahler}
+This short complementary result concerns a different arithmetic construction, not the fixed curve. Mahler's identity \cite[eq.~(2)]{Mahler} gives three coordinates $A(t)=9t^4$, $B(t)=1-9t^3$, $C(t)=3t-9t^4$ with sum of cubes 1. The earlier paper proves the Lucas-theorem exclusion for $A(u)=C(v)$ and records the remaining equation for $B(u)=C(v)$. We supply the full point-level norm argument from the later handoff. The equation is $9u^3=9v^4-3v+1$. Under $(X,Y)=(27v,81u)$ it is
+\begin{equation}\label{picard}
+ Y^3=X^4-6561X+59049.
+\end{equation}
+This is the specified cubic twist, not the untwisted $y^3=x^4-9x+9$. Its genus is three by the triple cover branched at the four simple roots and infinity. The latter quartic has discriminant $3^6\cdot13$; the monic polynomial in \eqref{picard} has discriminant $3^{30}\cdot13$. These are polynomial discriminants.
+
+\begin{proposition}
+Every affine rational point of \eqref{picard} can be written uniquely as $X=a/b^3,Y=c/b^4$ with $a,c\in\Z,b>0,\gcd(a,b)=1$. It satisfies $a\equiv\pm1\pmod9$. With $\omega^2+\omega+1=0$, set
+\[
+ R_1=a^2+9ab^3-243b^6,\qquad S_1=18ab^3-243b^6.
+\]
+Then $R_1+S_1\omega$ is a cube in $\Z[\omega]$. Conversely, for primitive $(a,b)$ such a cube $R_1+S_1\omega=(r+s\omega)^3$ gives a point with $c=r^2-rs+s^2$. For $7\nmid b$ one has $a/b^3\equiv4\pmod7$ and for $13\nmid b$ one has $a/b^3\equiv7\pmod{13}$.
+\end{proposition}
+\begin{proof}
+At any pole of $X$ the monic fourth power uniquely dominates, so $3v_p(Y)=4v_p(X)$. Thus the stated denominator shape is forced, and clearing denominators gives
+$c^3=a^4-3^8ab^9+3^{10}b^{12}$. If $3\mid a$ then $3\nmid b$ and the right-side valuation is $4,8,10$ for $v_3(a)=1,2,\ge3$ respectively, impossible for a cube. Modulo 9 the equation is $c^3\equiv a^4$, forcing $a\equiv\pm1\pmod9$.
+
+Expansion shows $R_1^2-R_1S_1+S_1^2=c^3$. Also $\gcd(R_1,S_1)=1$: a prime dividing $b$ cannot divide $R_1$; 3 cannot divide $R_1$; if $2\nmid b$ then $S_1$ is odd; and any odd prime $p>3$ dividing $S_1=9b^3(2a-27b^3)$ with $p\nmid b$ has $4R_1\equiv243b^6\ne0\pmod p$. Consequently $H=R_1+S_1\omega$ and $\bar H$ have no common prime in the Eisenstein integers. Indeed away from 3 a common prime would divide $H-\bar H=S_1\sqrt{-3}$ and therefore both integer coefficients, contradicting their Bezout identity; the prime over 3 cannot divide $H\equiv1\pmod3$. Unique factorization gives $H$ a cube up to a unit. Since $H\equiv1\pmod3$ and $(r+s\omega)^3\equiv r+s\pmod3$, the only possible units are $\pm1$, which are cubes. The converse follows by taking norms (which also forces the unique real cube root $c$). This proves the exact reformulation by the pair of integer cubic equations
+\[
+ R_1=r^3+s^3-3rs^2,\qquad S_1=3rs(r-s).
+\]
+For each split prime use both embeddings $\omega\mapsto w\in\F_p$. If $p\nmid b$, put $t=a/b^3\pmod p$; the factor $b^6$ is a cube, so both values $t^2+9t-243+(18t-243)w$ must be cubes. Enumerating $t=0,\ldots,p-1$ gives the following full lists:
+\begin{center}
+\begin{tabular}{cccc}\toprule
+$p$&$w$&both cube tests&norm cube only, rejected\\\midrule
+7&2,4&4&6\\13&3,9&7&1,2,3,12\\\bottomrule\end{tabular}
+\end{center}
+If $p\mid b$ the same tests give $a\equiv\pm1\pmod7$ or $a\equiv\pm1,\pm5\pmod{13}$ respectively. This proves the assertion without a rational-height bound.
+\end{proof}
+The Mahler positive interval is $0<u,v<3^{-2/3}$, with distinctness still to be checked. At the original coordinate $x=X/9$ on $3y^3=x^4-9x+9$, integral $x\in\Z_3$ is impossible: the valuation of the right side is 0 or 2, never 1 modulo 3. A pole must have $v_3(x)\equiv1\pmod3$, consistent with $a\not\equiv0\pmod3$. This is not local nonexistence: $x=1/9$ gives $y^3=52489/19683$, with unit congruent to 1 modulo 9 and hence a 3-adic cube. At 13 the singular class $x\equiv10,y\equiv0$ cannot lift since $f(10)=13\cdot763$ and $f'(10)\equiv0\pmod{13}$. Neither the norm descent nor these local restrictions compute a Jacobian rank. In particular they do not meet the rank and precision hypotheses of rank-one Chabauty--Coleman for Picard curves \cite{HM}, nor constitute the Jacobian descent in \cite{PS}.
+
+\section{Reproduction, relation to previous work, and limits}
+The two height proofs use the standard Mordell--Weil sieve mechanism \cite{BS} with Chan's 3-isogeny matrices and elementary duplication bounds. The finite prime lists, concrete rank/saturation witnesses, and the exact root-height implications are the recovered project-specific content. The contact proof uses simultaneous elliptic images of genus-two quotients and a rank-three local linearization on a single curve. It requires neither an integral basis of its Jacobian nor a Chabauty rank bound. It proves no claim about rational points outside its divisor-span hypothesis. The Mahler identity is classical; the norm-cube reformulation is an explicit restricted descent, not a new result about arbitrary sums of cubes. No priority beyond these comparisons is asserted.
+
+The previously supplied \texttt{Enigma3-Replay.zip} (SHA-256 \texttt{88823361889b1b3a\allowbreak faeeb5548ffa1c21\allowbreak c6d05aba9d5b6b1d\allowbreak 6807621ba0c6980f}, 23,265 bytes) contains \texttt{arithmetic.py}, \texttt{fixed\_fibre.py}, \texttt{short\_lift.py}, \texttt{row345.py} and a driver. The four scripts replay Sections 2--4; the prior controls are not used as proof of any new statement. Run \texttt{python3 -B replay.py} without optimization. It passed in the present extraction, including agreement of every surviving mod-432 class and the final zero row labels. The accompanying \texttt{residual\_contact\_check.py} extracts the two finite functions in \texttt{residual\_contacts.py} and the two necessary elliptic routines from \texttt{trace\_quotients.py}; it replaces only auxiliary imports and adds assertions for the fixed data. Its finite checks passed, as did the original functions. It does not run the older capped phase search. No open-ended rational-point enumeration was repeated. For the final descent table, enumerate the finite residues in the displayed formula, or check each value against $\{j^3:0\le j<p\}$.
+
+Source provenance: the original 67-member checkpoint, 358,869 bytes, has SHA-256
+\par\noindent\texttt{65abc705b1c64a59\allowbreak 7ddb1647ce7937d5\allowbreak 684d5779eff29ba7\allowbreak 3ee28f40a2a8e764}.\par It is preserved byte-for-byte in the 70-member version-10 continuation archive. The 3,532-line master includes the fixed fibre at lines 2621--2695, 2862--2915, 3430--3488, the row sieve at 2537--2555 and 3304--3365, and the contact theorem at 2936--3035; the later 83,236-byte version-8 handoff contains the Picard calculation and corrections to the height hypotheses, rank claims and reported search coverage. Original worker findings are preserved as reported in those records, not as separate verbatim worker transcripts. The present comparison uses the recovered paper source and the previous commit-specific public comparison at \texttt{b66294209cd05f41\allowbreak a076758871c891da\allowbreak 6809d60f}; the live repository could not be freshly retrieved in this pass. The earlier unavailable archive is not claimed as read.
+
+\paragraph{AI use and scope.} OpenAI ChatGPT assisted the original mathematical research, exact-code development, internal challenges, and this manuscript extraction and arithmetic replay. No separate human review or formal proof-assistant verification is claimed. The present pass had no separate subagent control; its checks use the original functions and the separately implemented finite group laws in the retained replay. The email-only byline is contact information, not an assertion of manual verification by its holders. No nine-root solution is known from the record. No external posting, submission or new search was made in this extraction.
+
+\begin{thebibliography}{99}
+\bibitem{Boyer} C. Boyer, Semimagic square of cubes, Prime Puzzles 412, \url{https://www.primepuzzles.net/puzzles/puzz_412.htm}.
+\bibitem{earlier} \emph{Rational quadratic cube identities of nonsquare type and uniqueness of positive signed-line completions}, associated manuscript, 2 December 2026, \url{https://github.com/cosmosgeek0/Semimagic-Cubes}.
+\bibitem{replay} \emph{Enigma3-Replay}, offline exact replay accompanying the above manuscript, 11 December 2026.
+\bibitem{Chan} S. Chan, The 3-isogeny Selmer groups of the elliptic curves $y^2=x^3+n^2$, Int. Math. Res. Not. 2024 (9), 7571--7593, \url{https://doi.org/10.1093/imrn/rnad266}. See arXiv:2211.06062v2, \S\S2.2--2.3.
+\bibitem{BS} N. Bruin and M. Stoll, The Mordell--Weil sieve: proving non-existence of rational points on curves, LMS J. Comput. Math. 13 (2010), 272--306, \url{https://doi.org/10.1112/S1461157009000187}.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapters VII--VIII.
+\bibitem{Mahler} K. Mahler, Note on Hypothesis K of Hardy and Littlewood, J. London Math. Soc. 11 (1936), 136--138, \url{https://doi.org/10.1112/jlms/s1-11.2.136}.
+\bibitem{HM} S. Hashimoto and T. Morrison, Chabauty--Coleman computations on rank 1 Picard curves, in \emph{Arithmetic Geometry, Number Theory, and Computation}, Springer, 2021, 485--506, arXiv:2002.03291.
+\bibitem{PS} B. Poonen and E. F. Schaefer, Explicit descent for Jacobians of cyclic covers of the projective line, J. reine angew. Math. 488 (1997), 141--188.
+\end{thebibliography}
+\end{document}

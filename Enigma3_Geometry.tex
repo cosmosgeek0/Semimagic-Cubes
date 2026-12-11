@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype,xcolor,hyperref,listings}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdftitle={Geometry and low-genus family obstructions for semimagic cubes}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Geometry and low-genus family obstructions for semimagic cubes}
+\author{\texttt{admin@cosmosgeek.org}\and\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The semimagic equations for a $3$ by $3$ array of cubes are equivalent, after a fixed permutation, to an additive grid of cube values. We study the resulting projective fourfold. A maximal arrangement blowup and its Kummer cover yield a smooth projective model of general type, with an explicit lower bound for its plurigenera. The model has no nonconstant rational map to an abelian variety. We also prove two distinct restrictions on rational families: at fixed nondegenerate cube-gap ratio there is no projectively nonconstant family on a rationally pointed curve of genus at most one, with three distinct aligned triples; and on a rational base a degree-one nonconstant ratio cannot support even two different aligned projective triples. The proofs concern algebraic families and do not preclude isolated positive rational points or settle the nine-distinct-root problem.
+\end{abstract}
+
+\section{The cube grid and the precise question}
+Boyer's problem \cite{Boyer} asks for nine pairwise distinct positive integer roots with one common sum of cubes along the three rows and three columns. There is no diagonal condition. Rational roots would suffice after common denominator clearing. The earlier associated paper \cite{earlier} gives a rational nonsquare-Type identity and proves a signed-line uniqueness theorem. Here we recover different geometric restrictions from the original master; no new search is performed.
+
+Write the original cube values (not the roots) as
+$\left(\begin{smallmatrix}A&B&C\\D&E&F\\G&H&I\end{smallmatrix}\right)$.
+Every semimagic cube-value array, and only such an array, has the form
+\[
+\begin{pmatrix}E-y&G-x&C\\C-x&E&G-y\\G&C-y&E-x\end{pmatrix},
+\]
+with common line sum $C+E+G-x-y$. Indeed subtraction of row and column equations gives the two common differences $x,y$, and substitution proves sufficiency. The permutation into
+\[
+\begin{pmatrix}C&D&H\\E&I&A\\G&B&F\end{pmatrix}
+=\begin{pmatrix}C&C-x&C-y\\E&E-x&E-y\\G&G-x&G-y\end{pmatrix}
+\]
+is therefore an additive grid: each entry is a row offset minus a column offset. Conversely a grid of this form gives the original array by the inverse permutation. The permutation does not change the roots or their signs and distinctness. We use the established equivalence only as the starting point, not as a new contribution.
+
+\section{The global projective variety}\label{global}
+Let $K_{3,3}$ be the complete bipartite graph with vertices $p_1,p_2,p_3,q_1,q_2,q_3$. Over characteristic zero let $V$ be the five-dimensional vector space of the six vertex coordinates modulo their common translation. The nine edge functions $L_{ij}=p_i-q_j$ span $V^*$; their joint kernel before quotient is precisely the translation line. They embed $\PP(V)=\PP^4$ linearly in $\PP^8$. The additive-root variety $X$ is the inverse image of this subspace under the coordinatewise cubing map $[r_{ij}]\mapsto[r_{ij}^3]$ on $\PP^8$. It is defined by the four independent additive rectangle equations among the nine cube values. It contains degenerate repeated-root grids; the desired rational points lie in its open subset with distinct nonzero coordinates and a positive real representative.
+
+\begin{theorem}\label{type}
+The variety $X$ is geometrically integral of dimension four. It has a smooth projective model $Y$ over $\C$ of general type. More precisely,
+\[
+ h^0(Y,3mK_Y)\ \ge\ \binom{3m+4}{4}-6\binom{m+3}{4}\qquad(m\ge1).
+\]
+Moreover every rational map from $X$ (equivalently $Y$) to an abelian variety over $\C$ is constant.
+\end{theorem}
+\begin{proof}
+We first determine the connected branched cover. On the base $\PP^4$ choose one edge $L_0$; the eight other ratios $L_e/L_0$ are independent modulo cubes in the function field. Indeed, the valuation at the hyperplane $L_e=0$ isolates the exponent of its own ratio. The Kummer extension over $\C$ consequently has degree $3^8$. The coordinatewise cubing map is finite flat, and the generic inverse image has that one field as its coordinate algebra. For clarity, the inverse image is locally free over the base (the coordinate charts of the cubing map are free modules with monomial basis of exponents $0,1,2$). Thus it is torsion-free as a module over the integral base, embeds locally in its generic algebra, and is integral. Its dimension is four.
+
+\paragraph{A smooth cover.}
+Let $H_e$ be the nine hyperplanes $L_e=0$ in $\PP^4$. Use the maximal wonderful model of this projective hyperplane arrangement: blow up its nonempty proper intersection flats of codimension at least two, in increasing dimension, using strict transforms. The arrangement theorem of De Concini and Procesi \cite{DCP} gives a smooth base $B$ with simple normal crossing boundary. For the maximal set of flats, boundary components meeting at one point correspond to a chain of nested flats (including strict transforms of hyperplanes). We use the maximal, not the minimal, building set here.
+
+For each flat let $S$ be the set of hyperplanes containing it. The valuation of each edge function along the new exceptional divisor is 1 if its hyperplane contains the flat and 0 otherwise, as is seen at the generic point of that flat. For the strict hyperplane the same statement uses its singleton set. The inertia vector in the cover is the indicator $\mathbf1_S$ in $\F_3^9/\langle(1,\ldots,1)\rangle$. Every set $S$ is nonempty and proper, since the intersection of all nine edge hyperplanes is empty in projective space. Along a chain these vectors are independent: choose one edge outside the largest set to eliminate the possible constant vector, and then evaluate on successive nonempty set differences. This eliminates the coefficients from largest to smallest. Each inertia order is three.
+
+Let $Y$ be the normalization of $B$ in the Kummer function field. It is projective and birational to $X$. The independence just proved implies smoothness: locally at a crossing the valuation vectors of the branch coordinates have full row rank modulo three. After an invertible change of cube-root generators, and an unramified local extension adjoining roots of units, the cover is obtained by independently adjoining cube roots of the transverse boundary parameters. These are smooth local coordinates on the normalization. This argument is in characteristic zero, so no wild ramification is involved. It also shows that the ramification index over every boundary component is exactly three. Away from the boundary the cover is unramified. Thus $Y$ is a smooth fourfold.
+
+\paragraph{Canonical divisor and the exact arrangement data.}
+Write $f:Y\to B$, $\pi:B\to\PP^4$, and $H$ for the hyperplane class of $\PP^4$. The ramification formula gives
+\[
+ K_Y=f^*\left(K_B+\tfrac23\sum_{D\ \mathrm{boundary}}D\right).
+\]
+Downstairs $K_{\PP^4}+\frac23\sum_e H_e=H$. At a flat of codimension $r$ lying on $k$ edge hyperplanes, the coefficient relative to the pullback of this latter class is $(r-1)-2k/3+2/3$. Indeed near the generic point of that flat only its own blowup matters for this coefficient, earlier centres being proper subflats; each of the $k$ hyperplanes has multiplicity one there. On pulling back to the reduced upstairs divisor the coefficient becomes
+\begin{equation}\label{disc}
+ 3r-2k-1.
+\end{equation}
+This formula also gives zero for a strict hyperplane ($r=k=1$). Here is the complete flat count:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$r$&$k$&multiplicity&$3r-2k-1$\\\midrule
+1&1&9&0\\2&2&36&1\\3&3&48&2\\3&4&9&0\\4&4&9&3\\4&5&9&1\\4&6&6&-1\\\bottomrule
+\end{tabular}
+\end{center}
+To see completeness, any chosen edge subset generates equalities among the six vertices, so its flat is the partition into connected components. The hyperplane closure contains exactly the edges internal to those components. Its codimension is six minus the number of components, with the all-connected partition giving the empty projective flat. Every flat is generated by an edge subset; enumeration of the $2^9$ subsets and deduplication by their closures therefore yields the displayed list. For a simple independent count, the rank-3, $k=4$ cases are the nine $K_{2,2}$ blocks; rank-4 flats are two-component partitions. Their nonsingleton blocks must contain both bipartite types. They are $K_{2,3}$ or $K_{3,2}$ plus a singleton (six cases, $k=6$), $K_{2,2}$ plus $K_{1,1}$ (nine cases, $k=5$), or $K_{1,2}$ plus $K_{2,1}$ (nine cases, $k=4$). Rank two always has two edges in its closure, giving 36. Rank three comes from three edges (84 subsets); each $K_{2,2}$ closure has four spanning triples, and the other 48 triples close to themselves. The rank-one count is immediate. A tiny finite checker is included at the end of this note.
+
+Only the six rank-4, $k=6$ flats have negative coefficient in \eqref{disc}, equal to $-1$. They are distinct points of the base. A degree-$3m$ form vanishing to order at least $m$ at each of these six points compensates the negative coefficient of $3m K_Y$ after pullback (order at least $3m$ upstairs). At other exceptional divisors the coefficient is nonnegative, and a pullback section cannot acquire poles. These pullbacks therefore give pluricanonical sections. The vector space of such forms has dimension at least
+$\binom{3m+4}{4}-6\binom{m+3}{4}$, since vanishing to order $m$ at a point imposes at most $\binom{m+3}{4}$ linear conditions. Pullback is injective on sections. The leading coefficient of this lower bound is $75/24$ times $m^4$, proving Kodaira dimension four. No smoothness of the original singular model $X$ at the repeated-root locus is required.
+
+\paragraph{Maps to abelian varieties.}
+Take a general plane $\Pi\simeq\PP^2$ in the base $\PP^4$. The flat table implies that it avoids all codimension-three and higher flats, and meets codimension-two flats transversely. Its induced arrangement is nine lines with only ordinary double crossings. The inverse image $S$ of this plane under coordinatewise cubing is smooth: the local cover of a transverse arrangement of at most two of the hyperplanes has independent branch coordinates. The same hyperplane valuation argument gives connectedness. In $\PP^8$ it is a complete intersection of six cubics, the six linear equations of $\Pi$ after cubing. Its irregularity $h^1(S,\mathcal O_S)$ is zero, by the Koszul resolution and vanishing of intermediate cohomology of line bundles on projective space. In particular the Albanese of $S$ is zero. Any rational map from $S$ to an abelian variety extends to a morphism (the extension theorem for smooth varieties; for this surface one may resolve indeterminacy and contract the exceptional rational curves, on which any such map is constant). It is therefore constant.
+
+For two general points of $X$ the line joining their images in $\PP^4$ avoids flats of codimension at least two; a general plane containing that line has the same transverse-arrangement property just used. Its inverse image contains the two points and is such a smooth connected surface. Restrict any rational map from $X$ to an abelian variety to this surface, using general points where the map is defined. The two images agree. This proves the map is constant, and birational invariance gives the assertion for $Y$ as well.
+\end{proof}
+
+\begin{corollary}
+The fourfold cannot be uniruled in characteristic zero, and in particular has no dominant rational parametrization by a rational variety.
+\end{corollary}
+\noindent This follows from general type (for example pullback of pluricanonical forms to a dominant generically finite rational cover by a rationally ruled variety would contradict the negativity on a general rational ruling). The theorem does not rule out rational curves inside proper subvarieties, or even a dense set of rational points by itself. The absence of an abelian quotient of the whole fourfold does not prevent elliptic quotients of individual fibres.
+
+\section{Fixed cube-gap ratios over low-genus bases}\label{fixedratio}
+A useful complementary question asks whether three aligned root triples can vary over a curve. Let $T$ be a smooth projective geometrically integral curve over $\Q$ with function field $K=\Q(T)$ and a rational point. Suppose there are three triples $(U_i,V_i,W_i)\in K^3$ such that for some $\Delta\in K^\times$ and $r\in\Q\setminus\{0,1\}$,
+\begin{equation}\label{aligned}
+ V_i^3-U_i^3=\Delta,\qquad W_i^3-U_i^3=r\Delta \qquad(i=1,2,3).
+\end{equation}
+This is exactly the additive-grid condition with the ratio of its two column gaps fixed. Projectively constant means that after dividing all nine functions by a single common nonzero function, all are rational constants. Positivity and distinctness need only hold at a single real point where they are defined to rule out identical rows and zero-gap degeneracies.
+
+\begin{theorem}\label{fixedratiothm}
+If $g(T)\le1$, every family \eqref{aligned} whose nine roots are positive and pairwise distinct at some real parameter is projectively constant.
+\end{theorem}
+\begin{proof}
+The projective triple defines a morphism $f_i:T\to E_r$, where
+\[
+ E_r:\ W^3=(1-r)U^3+rV^3.
+\]
+This is a smooth plane cubic, hence a genus-one curve, with rational origin $O=(1:1:1)$. A rational map from a smooth projective curve to this projective curve extends to a morphism. Let $D$ be the reduced divisor of the nine geometric points $U^3=V^3=W^3$. Its unique rational point is $O$. For a generic rational linear form $\ell$, the function $g=(V^3-U^3)/\ell^3$ on the cubic has divisor $D-3D_\ell$, where $D_\ell$ is the line-section divisor; transversality at the nine points follows by substitution (all coordinates are nonzero and $r(1-r)\ne0$).
+
+By \eqref{aligned}, the functions $f_i^*g$ differ by cubes in $K^\times$ (choose $\ell$ not identically zero on any image). Hence their divisors agree modulo 3. For genus zero every $f_i$ is constant by Riemann--Hurwitz. For genus one every nonconstant $f_i$ is unramified, so its pullback of $D$ is reduced. It cannot match the divisor of a constant nonzero pullback modulo 3. Thus if one map is nonconstant then all are; their reduced pullbacks of $D$ coincide by equality modulo 3, and their degrees are equal, say $d>0$.
+
+Choose a rational origin on $T$. Each map is a rational translation of an isogeny $\varphi_i:T\to E_r$. The rational endomorphisms of an elliptic curve over $\Q$ are exactly $\Z$: the action on invariant differentials embeds the endomorphism ring into $\Q$, and these endomorphisms are integral (over $\C$ they preserve a rank-two lattice). Composing $\varphi_i$ with the dual of $\varphi_1$ gives an endomorphism of $E_r$ of degree $d^2$, so it equals $\pm[d]$. Since $\widehat\varphi_1$ is surjective and $\varphi_1\widehat\varphi_1=[d]$, this gives $\varphi_i=\pm\varphi_1$. Consequently the maps $f_i$ differ from $f_1$ by rational affine automorphisms of $E_r$ with linear part $\pm1$. Their equal pullbacks of $D$ and surjectivity force these automorphisms to preserve $D$; each fixes its unique rational point $O$. Thus only two maps are possible. Among three maps two coincide. Their original triples then differ by a scalar function, whose cube equals one by equality of the nonzero first gap. Since $K$ has constant field $\Q$, the scalar is one. This violates distinctness.
+
+If all maps are constant, each triple is a function times a fixed rational triple. The first equality of \eqref{aligned} makes all ratios of the three scaling functions have constant cube; the constant-field hypothesis makes the ratios rational constants. This is precisely projective constancy of the nine roots. The argument also explains why multiplying a putative isolated solution by a common nonconstant function is not excluded.
+\end{proof}
+
+\section{A changing ratio of degree one on a rational base}\label{changing}
+We now keep only two triples, indexed by $i=1,2$, with the two equal nonzero gaps in \eqref{aligned}, but allow $r$ to be a degree-one rational function on $\PP^1_\Q$. Equivalently the function field of the base is $\Q(r)$. The following result addresses genuinely varying ratios, not specialization of the preceding theorem.
+
+\begin{theorem}\label{degreeone}
+In $K=\Q(r)$, with $r$ transcendental, two triples satisfying \eqref{aligned} with $\Delta\ne0$ must coincide. Thus a degree-one gap ratio on a rational base cannot give a nondegenerate semimagic family.
+\end{theorem}
+\begin{proof}
+Pass to the Fermat cubic $E:s^3+b^3=1$, writing $r=b^3$, $1-r=s^3$. Its projective model is $X^3+Y^3=Z^3$, with origin $O=(1:-1:0)$. The map $\pi:E\to\PP^1$ given by $s^3=X^3/Z^3$ is the quotient by the nine-element group $G$ of projective coordinate cube-root scalings. It has degree nine; its branch values are $0,1,\infty$, each with three points of index three. Its ramification points are the nine flexes, hence the 3-torsion points for this origin. Each triple gives a nonconstant or constant morphism
+\[
+ \phi_i=[sU_i:bV_i:W_i]:E\longrightarrow E,
+\]
+since the second gap equation is $W_i^3=(1-r)U_i^3+rV_i^3$. These morphisms are rational over $\Q$ and commute with $G$ after extension to $\overline{\Q}$. In particular the group element scaling $Z$ by $\zeta$ fixes $O$, so $\phi_i(O)$ is a rational fixed point of that element. Its fixed points on $E$ lie on $Z=0$ and the unique rational one is $O$. Therefore $\phi_i=[m_i]$ for some integer $m_i$ by the rational endomorphism argument of Section~\ref{fixedratio}; this includes the possible constant-zero map in the notation.
+
+The group element scaling $X$ by $\zeta$ and $Y$ by $\zeta^{-1}$ has no fixed point on the projective curve (the three eigenvalues are different and no coordinate vertex lies on $E$). It acts as a translation of order three, because a finite-order automorphism of an elliptic curve with nontrivial linear part would have a fixed point. Commuting with this translation forces $m_i\equiv1\pmod3$. Thus $m_i\ne0$, and $m_i=1$ would make the two projective triples in the definition of $\phi_i$ agree with the identity, forcing $U_i=V_i=W_i$ and zero gap. In particular $|m_i|\ge2$.
+
+For any such $m=m_i$, the rational function on $E$
+\begin{equation}\label{diff}
+ D_m=\pi\circ[m]-\pi=\frac{\pi\,r(U_i^3-V_i^3)}{W_i^3}
+\end{equation}
+follows by the displayed formula for $\phi_i$. The denominator $W_i$ cannot vanish identically: otherwise the image lies in $Z=0$ and the map is constant, already excluded. Equality of the gaps makes $D_{m_1}/D_{m_2}$ a cube in the function field of $E$. We will count the simple zeros of $D_m$, including all special cases relevant to this cube comparison.
+
+At the three infinite flexes, both functions in the difference have a pole of order three. Since $[m]$ fixes every flex and has derivative $m$ in a translated invariant tangent coordinate, the leading pole multiplier in the difference is $m^{-3}-1$, nonzero. At the other preimages of those three poles by $[m]$, there is no pole of $\pi$, so the pole order is again three. The multiplication map is unramified of degree $m^2$ in characteristic zero, and all three original poles are among its preimages. Hence there are exactly $3m^2$ poles, each of order three.
+
+At the six finite flexes, $\pi$ minus its branch value starts with a nonzero cubic term, and $[m]$ again fixes the point. The difference has exactly order three since $m^3-1\ne0$. At any other zero $A$, the point $\pi(A)$ is not a branch value, and $[m]A=gA$ for a unique $g\in G$. The maps $[m]$ and $g$ have different tangent multipliers: for $g$ the multiplier is a cube root of unity, while $m\ne1$ is a rational integer with $|m|\ge2$. Since $\pi$ is unramified at $gA$, the zero is simple. To justify comparison of these tangent multipliers in one coordinate, differentiate $\pi\circ g=\pi$ and identify tangent spaces using the invariant differential. All zeros are now accounted for. The pole degree is $9m^2$, so the number of simple zeros is exactly
+\[
+ 9m^2-18.
+\]
+All other valuations of $D_m$ are multiples of three. If $D_{m_1}/D_{m_2}$ is a cube, reduction of its divisor modulo three forces identical simple-zero supports. Their cardinalities give $m_1^2=m_2^2$. Both integers are congruent to $1\pmod3$, so $m_1=m_2$. Equality of the projective morphisms gives proportional triples over $K$ (cancel the generic nonzero factors $s,b$); the ratio has cube one by the common nonzero gap. Hence the triples coincide over $K$. This establishes the claimed exclusion without a bound on polynomial degrees of the individual roots.
+\end{proof}
+
+\section{Scope, primary work, and reproduction}
+The general-type argument applies the standard wonderful-model and ramification machinery to the specific nine-hyperplane arrangement of this cube grid. De Concini--Procesi \cite{DCP} establish the arrangement resolution; the connected $3^8$ cover, the seven-entry flat census, the six negative discrepancies and the resulting lower bound are the specific calculations from the record. The fixed-ratio and degree-one-ratio arguments use ordinary morphisms and endomorphisms of elliptic curves; the relevant background is \cite{Silverman}. Reznick and Rouse's work on sums of two cubes \cite{RR} provides related function-field constructions, but a classification of sections for one diagonal cubic does not imply a classification of rational points of the semimagic-root fourfold. Conversely the present two restrictions on aligned families do not exclude higher-degree ratios, bases of higher genus, or isolated rational solutions. No new general classification of equal-cube sums or priority over uninspected literature is claimed.
+
+The exact finite flat table can be checked with the following complete standard-library program. It reproduces the calculation in the original \texttt{grid\_obstruction.py}; no algebra system or rational-point search is needed.
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true}
+\begin{lstlisting}[language=Python]
+from collections import Counter
+edges = [(i,j) for i in range(3) for j in range(3,6)]
+flats = set()
+for mask in range(1 << 9):
+    comp = list(range(6))
+    for i,(u,v) in enumerate(edges):
+        if mask & (1 << i):
+            a,b = comp[u],comp[v]
+            comp = [a if k==b else k for k in comp]
+    r = 6-len(set(comp))
+    S = tuple(i for i,(u,v) in enumerate(edges)
+              if comp[u]==comp[v])
+    if 0 < r < 5:
+        flats.add((r,S))
+counts = Counter((r,len(S),3*r-2*len(S)-1)
+                 for r,S in flats)
+assert counts == {(1,1,0):9, (2,2,1):36, (3,3,2):48,
+                  (3,4,0):9, (4,4,3):9, (4,5,1):9,
+                  (4,6,-1):6}
+print('flat table verified')
+\end{lstlisting}
+
+The original 3,532-line \texttt{research-state.txt} in the preserved 67-member recovered archive supplies the low-genus arguments (lines 1203--1252) and the Kummer arrangement argument (lines 2235--2264). The original worker reviews are recorded there. The archive SHA-256 is \texttt{65abc705b1c64a59\allowbreak 7ddb1647ce7937d5\allowbreak 684d5779eff29ba7\allowbreak 3ee28f40a2a8e764}; all its members remain unchanged in the later 70-member version-10 archive. The version-8 Markdown correction record was consulted. The earlier public manuscript summarized several restrictions but did not give these geometry proofs; the previously prepared exact replay addresses arithmetic fixtures, not these family obstructions. This comparison uses the recovered paper source and the earlier verified public tree at commit \texttt{b66294209cd05f41\allowbreak a076758871c891da\allowbreak 6809d60f}; a fresh GitHub retrieval was unavailable at extraction. The separate cubic-polynomial elimination and the numerous higher-genus covers and finite parameter boxes are not used as premises of these theorems.
+
+\paragraph{AI use.} OpenAI ChatGPT assisted the original research, mathematical derivations, code and internal reviews, and prepared this extraction and reproduction. The manuscript uses email-only contact information; no independent human verification, peer review or formal proof-assistant validation is asserted. No new research search, external posting or submission was made during the extraction. These theorems are restrictions on geometry and families; the requested nine distinct positive integer roots remain unconstructed in the project record.
+
+\begin{thebibliography}{99}
+\bibitem{Boyer} C. Boyer, Semimagic square of cubes, Prime Puzzles 412, \url{https://www.primepuzzles.net/puzzles/puzz_412.htm}.
+\bibitem{earlier} \emph{Rational quadratic cube identities of nonsquare type and uniqueness of positive signed-line completions}, associated manuscript, 2 December 2026, \url{https://github.com/cosmosgeek0/Semimagic-Cubes}.
+\bibitem{DCP} C. De Concini and C. Procesi, Wonderful models of subspace arrangements, Selecta Math. (N.S.) 1 (1995), 459--494, \url{https://doi.org/10.1007/BF01589496}.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, especially Chapter III.
+\bibitem{RR} B. Reznick and J. Rouse, On the sums of two cubes, Int. J. Number Theory 7 (2011), 1863--1882, \url{https://doi.org/10.1142/S1793042111004903}.
+\end{thebibliography}
+\end{document}
